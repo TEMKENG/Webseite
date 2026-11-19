@@ -1,6 +1,8 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import './style.css';
+import './worlds/worlds.css';
+import { initWorlds } from './worlds/controller';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -70,8 +72,12 @@ if (canvas && hasWebGL) {
 
 // ---------- Scroll-Fortschritt: Kamera + Navigationsleiste ----------
 // Kamera-Stationen sind an die Abschnitte gekoppelt: Hero = 0, Kontakt = 1.
-const sectionIds = ['top', 'profil', 'erfahrung', 'kompetenzen', 'projekte', 'engagement', 'kontakt'];
-const sections = sectionIds.map((id) => (id === 'top' ? document.querySelector<HTMLElement>('.hero') : document.getElementById(id)));
+// Abschnittsliste direkt aus dem DOM, damit neue Abschnitte automatisch berücksichtigt werden
+const sectionEls = [document.querySelector<HTMLElement>('.hero'), ...document.querySelectorAll<HTMLElement>('main > section[id]')].filter(
+  (s): s is HTMLElement => !!s,
+);
+const sectionIds = sectionEls.map((s) => (s.classList.contains('hero') ? 'top' : s.id));
+const sections = sectionEls;
 
 function scrollProgress(): number {
   const y = window.scrollY + window.innerHeight * 0.4;
@@ -100,6 +106,19 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 onScroll();
+
+// ---------- Kompetenz-Welten ----------
+const bgCanvas = canvas;
+initWorlds({
+  mobile,
+  reducedMotion,
+  hasWebGL,
+  onStageVisible(visible) {
+    // Nur eine aufwendige Render-Schleife gleichzeitig; auf Smartphones den Hintergrund ganz ausblenden
+    sceneApi?.setPaused(visible);
+    if (mobile && bgCanvas) bgCanvas.style.visibility = visible ? 'hidden' : '';
+  },
+});
 
 // ---------- Maus-Parallaxe & Licht auf Karten ----------
 if (!mobile) {

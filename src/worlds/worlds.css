@@ -1,0 +1,227 @@
+/* =====================================================================
+   Erweiterung: Nebenberuf, Ehrenamt, Kompetenz-Welten
+   ===================================================================== */
+.section__intro { max-width: 760px; margin: -12px 0 32px; color: var(--muted); font-size: clamp(15px, 1.25vw, 17px); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; }
+
+/* Badges: durchgezogen = belegt, gestrichelt = illustrativ */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 4px 10px; border-radius: 999px;
+  font: 600 11px/1.2 ui-monospace, 'Cascadia Code', Consolas, monospace; letter-spacing: .08em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge--real { background: var(--blue); color: #fff; }
+.badge--real::before { content: '✓'; font-size: 11px; }
+.badge--sim { border: 1px dashed rgba(124, 196, 255, .75); color: var(--frost); background: rgba(2, 6, 23, .78); }
+.badge--sim::before { content: ''; width: 9px; height: 9px; background: repeating-linear-gradient(45deg, var(--ice) 0 2px, transparent 2px 4px); border-radius: 2px; }
+.badge--job { background: rgba(47, 107, 255, .2); color: var(--ice); border: 1px solid rgba(124, 196, 255, .35); }
+.badge--volunteer { background: rgba(94, 234, 212, .12); color: #9ff3e3; border: 1px solid rgba(94, 234, 212, .35); }
+
+/* ---------- Nebenberufliche Tätigkeit ---------- */
+.sidejob {
+  display: grid; grid-template-columns: minmax(240px, 1fr) 2fr;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(160deg, rgba(14, 35, 88, .82), rgba(4, 12, 34, .9));
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .8);
+}
+.sidejob__head { padding: clamp(24px, 3vw, 36px); border-right: 1px solid var(--line); background: radial-gradient(120% 90% at 0% 0%, rgba(47, 107, 255, .25), transparent 60%); }
+.sidejob__head h3 { margin: 16px 0 6px; font: 700 clamp(22px, 2.3vw, 30px)/1.15 var(--font-display); color: var(--frost); }
+.sidejob__org { margin: 0; font: 600 15px/1.3 var(--font-display); }
+.sidejob__time { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.sidejob__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sidejob__group { padding: clamp(20px, 2.4vw, 30px); border-left: 1px solid var(--line); }
+.sidejob__group:first-child { border-left: 0; }
+.sidejob__group h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font: 600 15px/1.3 var(--font-display); color: var(--frost); }
+.sidejob__icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; background: rgba(47, 107, 255, .18); color: var(--ice); font: 600 11px/1 ui-monospace, Consolas, monospace; }
+.sidejob__group .bullets { font-size: 14.5px; }
+@media (max-width: 1080px) {
+  .sidejob { grid-template-columns: 1fr; }
+  .sidejob__head { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .sidejob__groups { grid-template-columns: 1fr; }
+  .sidejob__group { border-left: 0; border-top: 1px solid var(--line); }
+  .sidejob__group:first-child { border-top: 0; }
+}
+
+/* ---------- Ehrenamt ---------- */
+.volunteer { display: grid; gap: 14px; }
+.volunteer__item {
+  display: grid; grid-template-columns: 140px 1fr;
+  border: 1px solid rgba(94, 234, 212, .22); border-radius: var(--radius);
+  background: linear-gradient(120deg, rgba(8, 40, 52, .78), rgba(4, 12, 34, .88));
+  overflow: hidden;
+}
+.volunteer__since {
+  display: grid; align-content: center; justify-items: center; gap: 4px; padding: 20px;
+  border-right: 1px dashed rgba(94, 234, 212, .3); text-align: center;
+}
+.volunteer__since span { color: #8fd9cb; font: 500 11px/1 ui-monospace, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; }
+.volunteer__since b { font: 700 24px/1.1 var(--font-display); color: #c8fbf0; }
+.volunteer__body { padding: clamp(20px, 2.6vw, 30px); }
+.volunteer__body h3 { margin: 12px 0 4px; font: 700 clamp(19px, 1.9vw, 23px)/1.2 var(--font-display); color: var(--frost); }
+.volunteer__org { margin: 0; font: 600 14.5px/1.3 var(--font-display); }
+.volunteer__org a { color: #9ff3e3; }
+.volunteer .bullets li::before { background: #5eead4; }
+@media (max-width: 640px) {
+  .volunteer__item { grid-template-columns: 1fr; }
+  .volunteer__since { grid-auto-flow: column; justify-content: start; gap: 8px; padding: 16px 20px 0; border-right: 0; }
+  .volunteer__since b { font-size: 18px; }
+}
+
+/* ---------- Kompetenz-Welten ---------- */
+.section--worlds { max-width: 1320px; }
+.worlds { --accent: var(--ice); }
+.worlds[data-world='vision'] { --accent: #8b9bff; }
+.worlds[data-world='nlp'] { --accent: #3dd9f5; }
+.worlds[data-world='lifecycle'] { --accent: #5eead4; }
+.worlds__app { display: none; }
+.worlds--live .worlds__app { display: block; }
+.worlds--live .worlds__static { display: none; }
+.worlds__static { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.worlds__static-item { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); }
+.worlds__static-item h3 { margin: 0 0 6px; font: 700 20px/1.2 var(--font-display); color: var(--frost); }
+@media (max-width: 860px) { .worlds__static { grid-template-columns: 1fr; } }
+
+.worlds__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.worlds__tab {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 64px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--glass); color: var(--muted);
+  text-align: left; cursor: pointer; font: inherit;
+  transition: border-color .3s, background .3s, color .3s, transform .3s, box-shadow .3s;
+}
+.worlds__tab:hover { border-color: rgba(124, 196, 255, .4); color: var(--text); transform: translateY(-2px); }
+.worlds__tab[aria-selected='true'] {
+  color: var(--frost); border-color: var(--accent);
+  background: linear-gradient(160deg, rgba(14, 35, 88, .92), rgba(4, 12, 34, .96));
+  box-shadow: 0 0 0 1px var(--accent) inset, 0 18px 50px -24px var(--accent);
+}
+.worlds__tabno { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); font: 700 15px/1 var(--font-display); color: var(--accent); }
+.worlds__tab[aria-selected='true'] .worlds__tabno { background: var(--accent); color: var(--bg); border-color: transparent; }
+.worlds__tabtext { display: grid; gap: 2px; min-width: 0; }
+.worlds__tabtext b { font: 600 15px/1.2 var(--font-display); }
+.worlds__tabtext small { font-size: 12px; color: var(--muted); }
+
+.worlds__body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
+.worlds__body > *, .worlds, .worlds__app { min-width: 0; }
+.worlds__stage {
+  position: relative; aspect-ratio: 16 / 10.5; max-height: 680px; width: 100%;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  background:
+    radial-gradient(90% 80% at 50% 110%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(4, 12, 34, .94), rgba(2, 6, 23, .97));
+  box-shadow: 0 40px 100px -50px #000, inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.worlds__stage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: linear-gradient(rgba(124, 196, 255, .05) 1px, transparent 1px) 0 0 / 100% 40px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, #000 60%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 40%, #000 60%, transparent);
+}
+.worlds__canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline: none; }
+.worlds__canvas.is-dragging { cursor: grabbing; }
+.worlds.is-switching .worlds__canvas { animation: worldIn .45s ease; }
+@keyframes worldIn { from { opacity: 0; filter: blur(6px); transform: scale(1.02); } to { opacity: 1; filter: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .worlds.is-switching .worlds__canvas { animation: none; } }
+.worlds__labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.stage-label {
+  position: absolute; left: 0; top: 0; padding: 3px 8px; border-radius: 8px; white-space: nowrap;
+  background: rgba(2, 6, 23, .8); border: 1px solid var(--line); color: var(--frost);
+  font: 600 11px/1.2 ui-monospace, 'Cascadia Code', Consolas, monospace; letter-spacing: .04em;
+  transition: opacity .25s; will-change: transform;
+}
+.stage-label--angle { border: 1px dashed var(--frost); font-size: 13px; padding: 4px 9px; background: rgba(10, 26, 63, .92); }
+.stage-label--note { border-style: dashed; color: var(--muted); font-weight: 500; }
+.stage-label--accent { border-color: var(--accent); color: var(--accent); }
+.stage-label--big { font: 700 13px/1.2 var(--font-display); padding: 5px 10px; }
+.worlds__hud { position: absolute; left: 14px; right: 14px; top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; pointer-events: none; }
+.worlds__hint { padding: 4px 10px; border-radius: 999px; background: rgba(2, 6, 23, .72); color: var(--muted); font: 500 11px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .06em; }
+.worlds__loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--muted); font: 500 13px/1 var(--font-display); }
+.worlds__loading[hidden] { display: none; }
+.worlds__loading span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.worlds__panel {
+  padding: clamp(20px, 2.2vw, 28px); border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(14, 35, 88, .84), rgba(4, 12, 34, .92));
+}
+.worlds__kicker { margin: 0; color: var(--accent); font: 600 12px/1.3 ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.worlds__title { margin: 8px 0; font: 700 clamp(21px, 2vw, 27px)/1.15 var(--font-display); color: var(--frost); letter-spacing: -.01em; }
+.worlds__lead { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; max-width: 46ch; }
+.worlds__steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.step-btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; min-height: 44px;
+  border: 1px solid var(--line); border-radius: 12px; background: rgba(2, 6, 23, .45); color: var(--text);
+  font: 500 14px/1.2 var(--font-display); text-align: left; cursor: pointer; transition: border-color .25s, background .25s, color .25s;
+}
+.step-btn:hover { border-color: rgba(124, 196, 255, .45); }
+.step-btn__no { font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--muted); white-space: nowrap; }
+.step-btn--sim .step-btn__no::after { content: ' ◌'; }
+.step-btn--real .step-btn__no::after { content: ' ●'; color: var(--accent); }
+.step-btn.is-done { color: var(--muted); }
+.step-btn[aria-current='step'] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, rgba(2, 6, 23, .6)); color: var(--frost); }
+.step-btn[aria-current='step'] .step-btn__no { color: var(--accent); }
+.worlds__step { padding: 14px 16px; border-radius: 14px; background: rgba(2, 6, 23, .55); border-left: 3px solid var(--accent); }
+.worlds__step h4 { margin: 10px 0 4px; font: 600 15px/1.3 var(--font-display); color: var(--frost); }
+.worlds__step p { margin: 0; font-size: 14px; }
+.worlds__ui:not(:empty) { margin-top: 14px; }
+.worlds__evidence { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.worlds__evidence h4 { margin: 0 0 6px; font: 600 12px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.worlds__evidence ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13.5px; }
+.worlds__evidence li::before { content: '→ '; color: var(--accent); }
+.worlds__note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* Sensorauswahl */
+.sensor-list__head { margin: 0 0 6px; font: 600 11px/1 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sensor-list__row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.sensor-chip {
+  min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: rgba(2, 6, 23, .5); color: var(--text);
+  font: 600 12px/1 ui-monospace, Consolas, monospace; cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.sensor-chip:hover { border-color: var(--ice); }
+.sensor-chip.is-active { background: var(--ice); color: var(--bg); border-color: var(--ice); }
+.sensor-info { margin: 4px 0 0; display: grid; gap: 2px; font-size: 13px; }
+.sensor-info div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.sensor-info dt { color: var(--muted); }
+.sensor-info dd { margin: 0; text-align: right; color: var(--frost); font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+
+/* NLP-Eingabe */
+.nlp-form { display: grid; gap: 8px; }
+.nlp-form label { font: 600 11px/1 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.nlp-form__row { display: flex; gap: 8px; }
+.nlp-form input {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(2, 6, 23, .7); color: var(--frost); font: 400 16px/1 var(--font-body);
+}
+.nlp-form input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.chip-btn {
+  min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--frost); font: 600 14px/1 var(--font-display); cursor: pointer;
+}
+.nlp-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.nlp-presets .chip-btn { min-height: 34px; padding: 0 10px; font-size: 12.5px; font-weight: 500; border-color: var(--line); background: rgba(2, 6, 23, .5); }
+.nlp-result { margin-top: 10px; display: grid; gap: 6px; font-size: 13px; }
+.nlp-bar { display: grid; grid-template-columns: 74px 1fr 46px; align-items: center; gap: 8px; }
+.nlp-bar i { display: block; height: 8px; border-radius: 4px; background: var(--accent); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.nlp-bar span:last-child { text-align: right; font-family: ui-monospace, Consolas, monospace; color: var(--muted); }
+.nlp-why { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+
+@media (max-width: 1080px) {
+  .worlds__body { grid-template-columns: minmax(0, 1fr); }
+  .worlds__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .worlds__tabs {
+    position: sticky; top: 72px; z-index: 5; display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--gutter) * -1) 12px; padding: 6px var(--gutter); background: rgba(2, 6, 23, .92);
+    scrollbar-width: none;
+  }
+  .worlds__tabs::-webkit-scrollbar { display: none; }
+  .worlds__tab { flex: 0 0 auto; min-height: 52px; padding: 8px 12px; scroll-snap-align: start; }
+  .worlds__tabno { width: 28px; height: 28px; font-size: 13px; }
+  .worlds__stage { aspect-ratio: 4 / 4.6; max-height: 68svh; }
+  .worlds__steps { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px; }
+  .worlds__steps li { flex: 0 0 auto; }
+  .step-btn { width: auto; }
+  .worlds__hud { flex-direction: column; align-items: flex-start; }
+}

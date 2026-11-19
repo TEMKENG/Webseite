@@ -70,3 +70,24 @@ Stand: 2026-11-19. Grundlage: offizielle GitHub-Dokumentation (am selben Tag abg
 | 3D und Animation | Szene rendert, Kamerafahrt folgt dem Scrollen |
 | Desktop und Smartphone (375 px) | Kein horizontales Scrollen, mobiles Menü funktioniert |
 | Backend / bezahlte Dienste | Keine. Externe Links nur zu LinkedIn, GitHub, Arbeitgebern und Hochschulen |
+
+## 6. Erweiterung „Kompetenz-Welten“ (Branch `feature/portfolio-3d-expansion`, 2026-11-19)
+
+| Baustein | Datei | Zweck |
+|---|---|---|
+| Gemeinsame 3D-Bühne | `src/worlds/stage.ts` | Ein Renderer und ein Canvas für alle Welten, eigener Orbit (horizontal ziehen, vertikal scrollt die Seite: `touch-action: pan-y`), Picking, HTML-Labels, Pausieren außerhalb des Sichtbereichs |
+| Steuerung | `src/worlds/controller.ts` | Tabs mit Tastaturbedienung (Pfeile, Home/End), Schritte mit `aria-current="step"`, Deep-Links `#welt-*` per `replaceState`, Lazy-Loading per IntersectionObserver, Autoplay bis zur ersten Interaktion |
+| Texte und Belege | `src/worlds/meta.ts` | Einzige Quelle für Welt-Texte, Kennzeichnung „Belegt“ vs. „Illustrativ“; `scripts/gen-static-worlds.mjs` erzeugt daraus die Textfassung ohne JS/WebGL in `index.html` |
+| A Automotive | `src/worlds/automotive.ts`, `src/data/sensors.ts`, `src/three/car.ts` | 12 Ultraschallsektoren als räumliche Volumen, Bodenprojektionen (Überlappungen leuchten additiv heller), Winkelbögen, Sensorauswahl per Klick und Liste |
+| B Computer Vision | `src/worlds/vision.ts` | Pixelraster (InstancedMesh), echte Sobel-/Laplace-/Glättungsfilter und Max-Pooling im Browser, Dense-Schicht, Softmax, Konfusionsmatrix, Pruning und Quantisierung |
+| C NLP | `src/worlds/nlp.ts` | Eingabe bleibt lokal, Tokenisierung, Hash-Vektoren, Aufmerksamkeitsbögen, Stichwort-Lexikon als transparenter Demo-Klassifikator |
+| D ML-Lifecycle | `src/worlds/lifecycle.ts` | Geschlossene Bahn mit vier Stationen, Partikelstrom, Klick fokussiert eine Station |
+
+**Ehrlichkeitsregeln**
+- Ultraschall: Es gibt keine dokumentierten Öffnungswinkel oder Reichweiten. Alle Werte in `sensors.ts` sind `schematic`. Zahlen erscheinen nur über `formatAngle()`/`formatRange()` und nur bei `documented` mit Quelle. Sonst steht dort `α_h`, `α_v`, „nicht dokumentiert“.
+- ML-Szenen: Bilder, Klassen, Wahrscheinlichkeiten und Konfusionsmatrix sind als „illustrativ“ gekennzeichnet. Die Stationstexte nennen nur Erfahrungen aus dem Lebenslauf.
+
+**Performance und Kompatibilität**
+- Höchstens zwei WebGL-Kontexte (Hintergrund und Bühne). Der Hintergrund pausiert, solange die Bühne sichtbar ist, und wird auf Smartphones ausgeblendet.
+- Weltwechsel gibt Geometrien, Materialien und Texturen frei. Pixel-Ratio der Bühne auf Smartphones ≤ 1,25.
+- Jede Welt ist ein eigener Chunk (5–12 KB), `three` liegt in einem gemeinsamen Chunk. Es gibt keine neuen Abhängigkeiten, kein Backend und keine externen Dienste. Die Seite bleibt mit GitHub Pages Free kompatibel.

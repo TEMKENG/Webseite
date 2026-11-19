@@ -224,9 +224,9 @@
           <article id="welt-automotive" class="worlds__static-item">
             <p class="kicker">A · Praxis · VAIVA GmbH</p>
             <h3>Ultraschall-Sensorik am Fahrzeug</h3>
-            <p>Erfassungsbereiche der Parksensoren als transparente 3D-Sektoren: Position, Ausrichtung, Öffnungswinkel und Überschneidungen.</p>
+            <p>Erfassungsbereiche von Ultraschallsensoren als transparente 3D-Sektoren: Position, Ausrichtung, Öffnungswinkel und Überschneidungen.</p>
             <ol class="bullets">
-              <li><strong>Sensorpositionen:</strong> Je sechs Sensoren in Front- und Heckstoßfänger. Die Pfeile zeigen die Ausrichtung jedes Sensors.</li>
+              <li><strong>Sensorpositionen:</strong> In dieser Skizze beispielhaft je sechs Sensoren in Front- und Heckstoßfänger. Die Pfeile zeigen die Ausrichtung jedes Sensors.</li>
               <li><strong>Erfassungssektoren:</strong> Jeder Sensor erfasst einen räumlichen Sektor vor sich. Hier als transparentes Volumen mit Entfernungsringen.</li>
               <li><strong>Öffnungswinkel:</strong> Winkelbögen markieren den horizontalen (α_h) und vertikalen (α_v) Öffnungswinkel. Konkrete Gradzahlen sind nicht dokumentiert und werden deshalb nicht angezeigt.</li>
               <li><strong>Überschneidungen:</strong> Wo sich Sektoren benachbarter Sensoren überlagern, leuchtet die Fläche heller. Das zeigt das Prinzip der Überlappung, keine reale Abdeckung.</li>
@@ -243,8 +243,8 @@
               <li><strong>Feature Extraction:</strong> Ein 3×3-Kernel wandert über das Bild. Die erste Merkmalskarte wird hier tatsächlich im Browser berechnet (Sobel-Kantenfilter).</li>
               <li><strong>Netzwerkschichten:</strong> Faltung und Pooling verdichten das Bild schrittweise zu immer kleineren, tieferen Merkmalskarten.</li>
               <li><strong>Klassifikation:</strong> Die Merkmale fließen in eine vollständig verbundene Schicht, Softmax liefert Klassenwahrscheinlichkeiten. Beispielwerte.</li>
-              <li><strong>Model Evaluation:</strong> Eine Konfusionsmatrix vergleicht Vorhersage und Wahrheit. Praxisbezug: Bewertung verschiedener Netzarchitekturen in der Masterarbeit. Werte illustrativ.</li>
-              <li><strong>Deployment:</strong> Pruning entfernt schwache Verbindungen, Quantisierung reduziert die Genauigkeit der Gewichte. Beides war Thema der Bachelorarbeit.</li>
+              <li><strong>Model Evaluation:</strong> Eine Konfusionsmatrix vergleicht Vorhersage und Wahrheit. Praxisbezug: Bewertung verschiedener Netzarchitekturen in der Masterarbeit. Matrix und Werte illustrativ.</li>
+              <li><strong>Deployment:</strong> Pruning entfernt schwache Verbindungen, Quantisierung speichert Gewichte mit weniger Bit. Beides war Thema der Bachelorarbeit, die Darstellung ist schematisch.</li>
             </ol>
             <p class="muted">Bild, Klassen und alle Zahlenwerte sind Beispiele zur Veranschaulichung, keine Projektdaten oder Messergebnisse.</p>
           </article>
@@ -270,7 +270,7 @@
               <li><strong>Development:</strong> Daten aufbereiten und labeln: Data-Labeling-Pipelines für LiDAR-Punktwolken (e:fs TechHub) und Aufbereitung industrieller Bilddaten (Masterarbeit).</li>
               <li><strong>Training:</strong> Deep Metric Learning zur Reduzierung des Trainingsdatenbedarfs (Masterarbeit), Segmentierung von LiDAR-Punktwolken mit Deep Learning (e:fs TechHub), CNN (Bachelorarbeit).</li>
               <li><strong>Evaluation:</strong> Bewertung verschiedener neuronaler Netzarchitekturen (Masterarbeit).</li>
-              <li><strong>Deployment:</strong> Inferenz effizient machen: Pruning und Quantisierung (Bachelorarbeit), hardwarebeschleunigte Computer-Vision-Systeme (Studienprojekt ASTERICS).</li>
+              <li><strong>Deployment:</strong> Modelle für den Einsatz verkleinern und beschleunigen: Pruning und Quantisierung (Bachelorarbeit). Verwandt: hardwarebeschleunigte Bildverarbeitung mit einem Systemgenerator (Studienprojekt ASTERICS).</li>
             </ol>
             <p class="muted">Der Kreislauf ist eine Prinzipdarstellung. Die Stationstexte nennen nur belegte Erfahrungen, keine Kennzahlen.</p>
           </article>          <!-- STATIC_WORLDS_END -->

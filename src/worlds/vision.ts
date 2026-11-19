@@ -359,7 +359,7 @@ export const createVision: WorldFactory = (ctx) => {
   scene.add(chip);
   const deployLabels = [
     ctx.label('Pruning: schwache Verbindungen entfernen', { x: 1.4, y: 2.5, z: 0 }, ''),
-    ctx.label('FP32 → INT8 (Konzept)', { x: 1.4, y: -3.2, z: 0 }, 'stage-label--accent'),
+    ctx.label('Gleitkomma → weniger Bit (Konzept)', { x: 1.4, y: -3.2, z: 0 }, 'stage-label--accent'),
   ];
 
   const stepLabels = [

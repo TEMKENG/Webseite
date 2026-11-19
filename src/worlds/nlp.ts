@@ -89,7 +89,7 @@ export const createNlp: WorldFactory = (ctx) => {
   form.innerHTML = `<label for="nlp-input">Eigener Satz (bleibt im Browser)</label>
     <div class="nlp-form__row"><input id="nlp-input" type="text" maxlength="80" autocomplete="off" spellcheck="false" /><button class="chip-btn" type="submit">Analysieren</button></div>
     <div class="nlp-presets" role="group" aria-label="Beispielsätze"></div>
-    <div class="nlp-result" aria-live="polite"></div>`;
+    <div class="nlp-result" role="status"></div>`;
   const input = form.querySelector('input')!;
   const presets = form.querySelector<HTMLElement>('.nlp-presets')!;
   const result = form.querySelector<HTMLElement>('.nlp-result')!;
@@ -134,6 +134,7 @@ export const createNlp: WorldFactory = (ctx) => {
   const clear = () => {
     gsap.killTweensOf(tiles.map((t) => t.position));
     group.traverse((o) => {
+      if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
       const m = o as THREE.Mesh;
       m.geometry?.dispose();
       const mat = m.material as THREE.Material | undefined;
@@ -434,6 +435,7 @@ export const createNlp: WorldFactory = (ctx) => {
 
   let setStepUi: ((i: number) => void) | undefined;
   let fontsReady = false;
+  let disposed = false;
   const run = (text: string) => {
     const t = text.trim() || PRESETS[0];
     const doIt = () => {
@@ -442,10 +444,11 @@ export const createNlp: WorldFactory = (ctx) => {
       setStepUi?.(1);
     };
     if (fontsReady) doIt();
-    else document.fonts.ready.then(() => {
-      fontsReady = true;
-      doIt();
-    });
+    else
+      document.fonts.ready.then(() => {
+        fontsReady = true;
+        if (!disposed) doIt();
+      });
   };
 
   input.value = PRESETS[0];
@@ -453,7 +456,7 @@ export const createNlp: WorldFactory = (ctx) => {
   go(0);
   document.fonts?.ready.then(() => {
     fontsReady = true;
-    if (step >= 0) {
+    if (!disposed && step >= 0) {
       const s = step;
       build(input.value || PRESETS[0]);
       go(s);
@@ -480,6 +483,7 @@ export const createNlp: WorldFactory = (ctx) => {
       const l = ctx.label(`„${tokens[i]}“ → [${v.slice(0, 3).map((x) => x.toFixed(2)).join(', ')}, …]`, { x: tilePos[i].x, y: tilePos[i].y + 0.45, z: 0 }, 'stage-label--accent');
       labels.push(l);
       window.setTimeout(() => {
+        if (disposed) return;
         l.remove();
         labels = labels.filter((x) => x !== l);
       }, 2600);
@@ -488,6 +492,7 @@ export const createNlp: WorldFactory = (ctx) => {
       ctx.renderer.domElement.style.cursor = ctx.pick(tiles) ? 'pointer' : '';
     },
     dispose() {
+      disposed = true;
       tl?.kill();
       clear();
       sharedTileMat?.dispose();

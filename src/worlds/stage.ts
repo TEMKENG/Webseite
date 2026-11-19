@@ -193,6 +193,7 @@ export function createStage(
   canvas.addEventListener('pointerleave', onLeave);
 
   // ---------- Größe ----------
+  let running = false;
   let w = 1;
   let h = 1;
   const resize = () => {
@@ -203,6 +204,8 @@ export function createStage(
     camera.aspect = w / h;
     camera.fov = w < h ? 52 : 42;
     camera.updateProjectionMatrix();
+    // Auch bei pausierter Schleife ein Bild zeichnen, sonst bleibt der Canvas leer
+    if (!running && world) renderer.render(scene, camera);
   };
   const ro = new ResizeObserver(resize);
   ro.observe(canvas.parentElement!);
@@ -262,6 +265,8 @@ export function createStage(
 
   const disposeScene = (s: THREE.Scene) => {
     s.traverse((o) => {
+      // InstancedMesh.dispose() gibt instanceMatrix/instanceColor auf der GPU frei
+      if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
       const m = o as THREE.Mesh;
       m.geometry?.dispose();
       const mat = m.material as THREE.Material | THREE.Material[] | undefined;
@@ -279,7 +284,6 @@ export function createStage(
   const clock = new THREE.Clock();
   let elapsed = 0;
   let raf = 0;
-  let running = false;
   let active = false;
   const frame = () => {
     const dt = Math.min(clock.getDelta(), 0.05);

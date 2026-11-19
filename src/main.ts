@@ -57,6 +57,7 @@ if (canvas && hasWebGL) {
       return;
     }
     sceneApi.setProgress(scrollProgress());
+    if (stageVisible) sceneApi.setPaused(true);
     const angle = document.querySelector('[data-hud="angle"]');
     const points = document.querySelector('[data-hud="points"]');
     const speed = document.querySelector('[data-hud="speed"]');
@@ -109,11 +110,13 @@ onScroll();
 
 // ---------- Kompetenz-Welten ----------
 const bgCanvas = canvas;
+let stageVisible = false;
 initWorlds({
   mobile,
   reducedMotion,
   hasWebGL,
   onStageVisible(visible) {
+    stageVisible = visible;
     // Nur eine aufwendige Render-Schleife gleichzeitig; auf Smartphones den Hintergrund ganz ausblenden
     sceneApi?.setPaused(visible);
     if (mobile && bgCanvas) bgCanvas.style.visibility = visible ? 'hidden' : '';

@@ -30,6 +30,8 @@ export function initWorlds(opts: {
   const panel = root.querySelector<HTMLElement>('.worlds__panel')!;
   const q = <T extends HTMLElement>(sel: string) => panel.querySelector<T>(sel)!;
   const stepsEl = q<HTMLOListElement>('.worlds__steps');
+  const stepBox = q<HTMLElement>('.worlds__step');
+  stepBox.setAttribute('aria-live', 'off');
   const hudBadge = root.querySelector<HTMLElement>('.worlds__hud .badge')!;
   const hudHint = root.querySelector<HTMLElement>('.worlds__hint')!;
 
@@ -163,16 +165,23 @@ export function initWorlds(opts: {
     showStepUi(0);
   };
 
+  let stageFailed = false;
+  const goStatic = () => {
+    stageFailed = true;
+    root.classList.replace('worlds--live', 'worlds--static');
+    stage?.setActive(false);
+    opts.onStageVisible(false);
+  };
   const ensureStage = async () => {
-    if (stage) return stage;
+    if (stage || stageFailed) return stage;
     const { createStage } = await import('./stage');
     stage = createStage(canvas, overlay, ui, { mobile: opts.mobile, reducedMotion: opts.reducedMotion });
-    if (!stage) root.classList.replace('worlds--live', 'worlds--static');
+    if (!stage) goStatic();
     else stage.setActive(visible);
     canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
-      root.classList.replace('worlds--live', 'worlds--static');
-    });
+      goStatic();
+    }, { once: true });
     return stage;
   };
 
@@ -188,7 +197,7 @@ export function initWorlds(opts: {
       world.setStep(step);
     } catch (err) {
       console.error(err);
-      root.classList.replace('worlds--live', 'worlds--static');
+      goStatic();
     } finally {
       if (my === token) {
         root.classList.remove('is-loading');
@@ -200,7 +209,7 @@ export function initWorlds(opts: {
   let started = false;
   function select(id: Id, o: { user?: boolean; fromHash?: boolean } = {}) {
     const next = WORLDS.find((w) => w.id === id) ?? WORLDS[0];
-    if (o.user) interacted = false; // neue Welt: Autoplay darf wieder laufen, bis der Nutzer eingreift
+    if (o.user) stopAuto();
     const changed = next !== current;
     current = next;
     renderPanel();
@@ -213,19 +222,16 @@ export function initWorlds(opts: {
     scheduleAuto();
   }
 
-  // Interaktion auf der Bühne stoppt das Autoplay
-  canvas.addEventListener('pointerdown', () => {
+  // Jede Zuwendung zur Welt (Zeiger, Fokus, Tippen) stoppt das Autoplay dauerhaft.
+  // Erst danach wird die Schrittbox als Live-Region angekündigt (keine Dauer-Ansagen durch Autoplay).
+  function stopAuto() {
     interacted = true;
     window.clearTimeout(autoTimer);
-  });
-  ui.addEventListener('pointerdown', () => {
-    interacted = true;
-    window.clearTimeout(autoTimer);
-  });
-  ui.addEventListener('focusin', () => {
-    interacted = true;
-    window.clearTimeout(autoTimer);
-  });
+    stepBox.setAttribute('aria-live', 'polite');
+  }
+  root.addEventListener('pointerenter', stopAuto);
+  root.addEventListener('pointerdown', stopAuto);
+  root.addEventListener('focusin', stopAuto);
 
   // ---------- Deep-Links ----------
   const fromHash = (initial = false) => {
@@ -264,13 +270,13 @@ export function initWorlds(opts: {
   const ioStage = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        visible = e.isIntersecting;
+        visible = e.isIntersecting && e.intersectionRatio >= 0.3 && !stageFailed;
         stage?.setActive(visible);
         opts.onStageVisible(visible);
         scheduleAuto();
       }
     },
-    { threshold: 0.12 },
+    { threshold: [0, 0.3] },
   );
   ioStage.observe(canvas);
 }

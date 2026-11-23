@@ -501,6 +501,9 @@ export const createVision: WorldFactory = (ctx) => {
     setStep(i) {
       if (i !== step) go(i);
     },
+    replay() {
+      if (step >= 0) go(step);
+    },
     update(_dt, t) {
       lineMat.uniforms.uTime.value = t;
     },

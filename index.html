@@ -28,11 +28,8 @@
     </button>
     <nav id="nav-links" class="nav__links" aria-label="Hauptnavigation">
       <a href="#profil">Profil</a>
-      <a href="#erfahrung">Erfahrung</a>
-      <a href="#nebentaetigkeit">Nebentätigkeit</a>
-      <a href="#welten">3D-Welten</a>
+      <a href="#story">Stationen</a>
       <a href="#kompetenzen">Kompetenzen</a>
-      <a href="#projekte">Projekte</a>
       <a href="#ehrenamt">Ehrenamt</a>
       <a href="#kontakt" class="nav__cta">Kontakt</a>
     </nav>
@@ -51,7 +48,7 @@
         </h1>
         <p class="hero__lead">Softwareentwickler · Virtuelle Erprobung, HiL-Testautomatisierung &amp; Toolkettenentwicklung</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#erfahrung">Testfahrt starten</a>
+          <a class="btn btn--primary" href="#story">Geschichte starten</a>
           <a class="btn btn--ghost" href="#kontakt">Kontakt aufnehmen</a>
         </div>
       </div>
@@ -87,193 +84,239 @@
       </div>
     </section>
 
-    <!-- ERFAHRUNG -->
-    <section id="erfahrung" class="section" aria-labelledby="erfahrung-title">
-      <div class="section__head">
-        <span class="section__no">02</span>
-        <h2 id="erfahrung-title">Berufserfahrung</h2>
-      </div>
-      <ol class="timeline">
-        <li class="job reveal">
-          <div class="job__meta"><time>06/2022 – heute</time><span>Gaimersheim</span></div>
-          <div class="card">
-            <h3>Entwickler Virtuelle Probefahrt</h3>
-            <p class="job__company"><a href="https://vaiva.io/" target="_blank" rel="noopener">VAIVA GmbH</a></p>
-            <ul class="bullets">
-              <li>Analyse und Optimierung bestehender HiL-Prozesse sowie Aufnahme und Bewertung technischer und funktionaler Anforderungen.</li>
-              <li>Implementierung von Simulationskomponenten (Sensormodelle, Sensoranbindungen, Simulationsframeworks) in C++ und Python auf Basis der Functional Engineering Platform (FEP) und Virtual Test Drive (VTD).</li>
-              <li>Entwicklung einer Toolkette zur Beschleunigung des Testprozesses für Radar- und Ultraschallsensoren am HiL-Prüfstand.</li>
-              <li>Konzeption und Umsetzung von Automatisierungslösungen auf Basis von C/C++ und JSON, wodurch <strong>über 90 % der HiL-Tests</strong> automatisiert werden konnten.</li>
-              <li>Automatisierung von Tests und wiederkehrenden Prüfabläufen am HiL mit Python und C/C++.</li>
-              <li>Integration und Test der Simulationen an Hardware-in-the-Loop-Systemen.</li>
-              <li>Weiterentwicklung und regelmäßige Wartung der Toolketten für die Sensoreinspeisung und die virtuelle Testumgebung.</li>
-            </ul>
-            <h4>Zusammenarbeit</h4>
-            <ul class="bullets bullets--soft">
-              <li>Abstimmung mit Tier-1-Zulieferern zu Testschnittstellen für Sensoren.</li>
-              <li>Koordination, fachliche Unterstützung und Review der Arbeitsergebnisse von Kolleginnen und Kollegen zur Sicherstellung von Qualität und Prozesskonformität.</li>
-              <li>Abstimmung, Priorisierung und Koordination von Aktivitäten und Sprint-Tickets mit den Product Ownern.</li>
-            </ul>
-            <ul class="tags"><li>C++</li><li>Python</li><li>HiL</li><li>VTD</li><li>FEP</li><li>Radar</li><li>Ultraschall</li></ul>
-          </div>
-        </li>
-        <li class="job reveal">
-          <div class="job__meta"><time>02/2022 – 06/2022</time><span>Gaimersheim</span></div>
-          <div class="card">
-            <h3>Werkstudent</h3>
-            <p class="job__company"><a href="https://vaiva.io/" target="_blank" rel="noopener">VAIVA GmbH</a></p>
-            <ul class="bullets">
-              <li>Analyse nationaler und internationaler Unfall- und Normalfahrdaten sowie grafische Aufbereitung der Ergebnisse.</li>
-              <li>Entwicklung und Wartung von Python-Skripten und -Bibliotheken.</li>
-              <li>Entwicklung von Qt-Tools (Qt C++) zur Visualisierung erhobener Daten im Rahmen des AARU-Projekts (Audi Accident Research Unit).</li>
-            </ul>
-            <ul class="tags"><li>Python</li><li>Qt C++</li><li>Datenanalyse</li><li>Visualisierung</li></ul>
-          </div>
-        </li>
-        <li class="job reveal">
-          <div class="job__meta"><time>04/2020 – 10/2021</time><span>Gaimersheim</span></div>
-          <div class="card">
-            <h3>Werkstudent | Praktikum</h3>
-            <p class="job__company"><a href="https://efs-techhub.com/" target="_blank" rel="noopener">e:fs TechHub GmbH</a></p>
-            <ul class="bullets">
-              <li>Aufbau von Data-Labeling-Pipelines für die Verarbeitung von LiDAR-Punktwolken.</li>
-              <li>Segmentierung von LiDAR-Punktwolken mit Deep-Learning-Verfahren.</li>
-              <li>Optimierung digitaler Stadtmodelle mit der FME Software Suite.</li>
-            </ul>
-            <ul class="tags"><li>LiDAR</li><li>Deep Learning</li><li>Pipelines</li><li>FME</li></ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- NEBENBERUFLICHE TÄTIGKEIT -->
-    <section id="nebentaetigkeit" class="section" aria-labelledby="nebentaetigkeit-title">
-      <div class="section__head">
-        <span class="section__no">03</span>
-        <h2 id="nebentaetigkeit-title">Nebenberufliche Tätigkeit</h2>
-      </div>
-      <article class="sidejob reveal">
-        <header class="sidejob__head">
-          <p class="badge badge--job">Nebenberuf</p>
-          <h3>Automatisierung &amp; Digitalisierung</h3>
-          <p class="sidejob__org"><a href="https://www.kameni-immo.com/" target="_blank" rel="noopener">Kameni Immo GmbH</a></p>
-          <p class="sidejob__time">Seit mehr als 4 Jahren, parallel zur Hauptbeschäftigung</p>
-          <ul class="tags"><li>KI-gestützte Entwicklung</li><li>CRM</li><li>Make</li><li>Sipgate</li><li>n8n</li><li>Zite</li><li>Docker</li></ul>
-        </header>
-        <div class="sidejob__groups">
-          <section class="sidejob__group">
-            <h4><span class="sidejob__icon" aria-hidden="true">01</span>Web &amp; KI-gestützte Entwicklung</h4>
-            <ul class="bullets">
-              <li>Entwicklung von Webseiten mit KI-Unterstützung durch Claude und Codex, ohne manuelle Code-Implementierung (z. B. <a href="https://dkameniimmo.zite.so/" target="_blank" rel="noopener">dkameniimmo.zite.so</a>).</li>
-              <li>Weiterentwicklung der Webseite für Partner und des CRM-Portals.</li>
-            </ul>
-          </section>
-          <section class="sidejob__group">
-            <h4><span class="sidejob__icon" aria-hidden="true">02</span>Automatisierung</h4>
-            <ul class="bullets">
-              <li>Automatisierung der Telefonanlage mit Make und Sipgate.</li>
-              <li>Entwicklung kleiner Skripte und digitaler Workflows zur Automatisierung und Beschleunigung von Arbeitsabläufen.</li>
-              <li>Automatisierung von Prozessen mit Workflow-Tools wie n8n, Make und Zite; Betrieb von n8n mit Docker.</li>
-            </ul>
-          </section>
-          <section class="sidejob__group">
-            <h4><span class="sidejob__icon" aria-hidden="true">03</span>Plattformen</h4>
-            <ul class="bullets">
-              <li>Verknüpfung und Nutzung von No-Code-/Low-Code-Plattformen wie Fillout, Airtable und weiteren digitalen Plattformen.</li>
-              <li>Einsatz von ClickUp im Arbeitsalltag.</li>
-            </ul>
-          </section>
+    <!-- STATIONEN: STORY -->
+    <section id="story" class="story" aria-labelledby="story-title">
+      <div class="story__intro section">
+        <div class="section__head">
+          <span class="section__no">02</span>
+          <h2 id="story-title">Stationen</h2>
         </div>
-      </article>
-    </section>
-
-    <!-- KOMPETENZ-WELTEN -->
-    <section id="welten" class="section section--worlds" aria-labelledby="welten-title">
-      <div class="section__head">
-        <span class="section__no">04</span>
-        <h2 id="welten-title">Kompetenz-Welten</h2>
+        <p class="section__intro">Fünf Kapitel, eine Geschichte: Einfach weiterscrollen. Links steht, was ich gemacht habe, rechts erzählt die 3D-Szene den technischen Ablauf dazu. <span class="legend"><span class="badge badge--real">Belegt</span> aus Beruf oder Studium · <span class="badge badge--sim">Illustrativ</span> zur Veranschaulichung</span></p>
       </div>
-      <p class="section__intro reveal">Vier Fachgebiete, vier begehbare 3D-Szenen. Jede Welt erklärt Schritt für Schritt einen technischen Ablauf und zeigt, welche Erfahrung dahintersteht. <span class="legend"><span class="badge badge--real">Belegt</span> aus Beruf oder Studium · <span class="badge badge--sim">Illustrativ</span> zur Veranschaulichung</span></p>
-      <div class="worlds" data-world="automotive">
-        <div class="worlds__app">
-          <div class="worlds__tabs"></div>
-          <div class="worlds__body">
-            <div class="worlds__stage">
-              <canvas class="worlds__canvas" role="img" aria-label="3D-Szene"></canvas>
-              <div class="worlds__labels" aria-hidden="true"></div>
-              <div class="worlds__hud" aria-hidden="true"><span class="badge badge--sim"></span><span class="worlds__hint"></span></div>
-              <div class="worlds__loading" hidden><span></span>3D-Welt wird geladen</div>
-            </div>
-            <div class="worlds__panel">
-              <p class="worlds__kicker"></p>
-              <h3 class="worlds__title"></h3>
-              <p class="worlds__lead"></p>
-              <ol class="worlds__steps" aria-label="Schritte"></ol>
-              <div class="worlds__step" aria-live="polite"><span class="badge"></span><h4></h4><p></p></div>
-              <div class="worlds__ui"></div>
-              <div class="worlds__evidence">
-                <h4>Grundlage</h4>
-                <ul></ul>
-                <p class="worlds__note"></p>
-              </div>
-            </div>
+      <div class="story__body">
+        <div class="story__stage">
+          <canvas class="story__canvas" role="img" aria-label="3D-Szene zur aktuellen Station"></canvas>
+          <div class="story__labels" aria-hidden="true"></div>
+          <div class="story__hud" aria-hidden="true">
+            <span class="story__hud-chapter"></span>
+            <span class="story__hud-phase"></span>
+            <span class="story__bars"></span>
           </div>
+          <button class="story__replay" type="button" hidden>↻ Phase erneut abspielen</button>
+          <div class="story__veil" aria-hidden="true"></div>
         </div>
-        <div class="worlds__static">
-          <!-- STATIC_WORLDS_START -->
-          <article id="welt-automotive" class="worlds__static-item">
-            <p class="kicker">A · Praxis · VAIVA GmbH</p>
-            <h3>Ultraschall-Sensorik am Fahrzeug</h3>
-            <p>Erfassungsbereiche von Ultraschallsensoren als transparente 3D-Sektoren: Position, Ausrichtung, Öffnungswinkel und Überschneidungen.</p>
-            <ol class="bullets">
-              <li><strong>Sensorpositionen:</strong> In dieser Skizze beispielhaft je sechs Sensoren in Front- und Heckstoßfänger. Die Pfeile zeigen die Ausrichtung jedes Sensors.</li>
-              <li><strong>Erfassungssektoren:</strong> Jeder Sensor erfasst einen räumlichen Sektor vor sich. Hier als transparentes Volumen mit Entfernungsringen.</li>
-              <li><strong>Öffnungswinkel:</strong> Winkelbögen markieren den horizontalen (α_h) und vertikalen (α_v) Öffnungswinkel. Konkrete Gradzahlen sind nicht dokumentiert und werden deshalb nicht angezeigt.</li>
-              <li><strong>Überschneidungen:</strong> Wo sich Sektoren benachbarter Sensoren überlagern, leuchtet die Fläche heller. Das zeigt das Prinzip der Überlappung, keine reale Abdeckung.</li>
-              <li><strong>Einzelsensor:</strong> Einen Sensor in der Szene oder in der Liste wählen: Sein Sektor wird hervorgehoben, die übrigen treten zurück.</li>
-            </ol>
-            <p class="muted">Anzahl, Lage, Öffnungswinkel und Reichweite der Sensoren sind Zeichenparameter, keine Projekt- oder Herstellerwerte. Gradangaben erscheinen erst mit dokumentierten Werten.</p>
+        <nav class="story__rail" aria-label="Kapitel">
+          <ol>
+          <!-- RAIL_START -->
+          <li><a href="#kapitel-studium" data-chapter="studium" style="--accent: #8b9bff"><span class="rail__no">01</span><span class="rail__name">Universität Augsburg</span><i></i></a></li>
+          <li><a href="#kapitel-efs" data-chapter="efs" style="--accent: #5eead4"><span class="rail__no">02</span><span class="rail__name">e:fs TechHub GmbH</span><i></i></a></li>
+          <li><a href="#kapitel-vaiva" data-chapter="vaiva" style="--accent: #7cc4ff"><span class="rail__no">03</span><span class="rail__name">VAIVA GmbH</span><i></i></a></li>
+          <li><a href="#kapitel-kameni" data-chapter="kameni" style="--accent: #3dd9f5"><span class="rail__no">04</span><span class="rail__name">Kameni Immo GmbH</span><i></i></a></li>
+          <li><a href="#kapitel-nlp" data-chapter="nlp" style="--accent: #3dd9f5"><span class="rail__no">05</span><span class="rail__name">Vom Satz zur Klasse</span><i></i></a></li>
+          <!-- RAIL_END -->
+          </ol>
+        </nav>
+        <div class="story__text">
+          <!-- STORY_START -->
+          <article id="kapitel-studium" class="chapter" data-chapter="studium" data-world="vision" style="--accent: #8b9bff">
+          <header class="chapter__head">
+            <p class="chapter__kicker"><span class="chapter__no">01</span>Studium · Bildverarbeitung</p>
+            <h2>Vom Pixel zur Entscheidung</h2>
+            <p class="chapter__org"><a href="https://www.uni-augsburg.de/" target="_blank" rel="noopener">Universität Augsburg</a> · <a href="https://www.tha.de/" target="_blank" rel="noopener">Technische Hochschule Augsburg</a></p>
+            <p class="chapter__role">B.Sc. Informatik (Nebenfach Mathematik) · M.Sc. Informatik (Vertiefung Data Science)</p>
+            <p class="chapter__meta">10/2016 – 09/2022 · Augsburg</p>
+            <p class="chapter__intro">Abschlussarbeiten und Studienprojekte rund um Bildverarbeitung und neuronale Netze: Bilddaten aufbereiten, Architekturen bewerten, mit weniger Trainingsdaten auskommen und Netze für den Einsatz verkleinern.</p>
+          </header>
+          <ol class="chapter__phases">
+          <li class="phase" data-phase="0">
+            <p class="phase__label"><span class="phase__count">01/06</span> Ausgangspunkt <span class="badge badge--real">Belegt</span></p>
+            <h3>Industrielle Bilddaten</h3>
+            <p>Masterarbeit: Klassifikation industrieller Bilddaten. Die Bilder werden zuerst für das Training neuronaler Netze aufbereitet. Rechts ein prozedural erzeugtes Beispielbauteil.</p>
+            <ul class="tech" aria-label="Technologien"><li>Computer Vision</li><li>Bildverarbeitung</li></ul>
+          </li>
+          <li class="phase" data-phase="1">
+            <p class="phase__label"><span class="phase__count">02/06</span> Prozess <span class="badge badge--sim">Illustrativ</span></p>
+            <h3>Merkmale extrahieren</h3>
+            <p>Ein 3×3-Kernel wandert über das Bild. Die Kantenkarte rechts wird tatsächlich im Browser berechnet (Sobel-Filter). Im Studienprojekt entstanden Werkzeuge für hardwarebeschleunigte Bild- und Videoverarbeitung.</p>
+            <ul class="tech" aria-label="Technologien"><li>Python</li><li>PyQt (ASTERICS-GUI)</li></ul>
+          </li>
+          <li class="phase" data-phase="2">
+            <p class="phase__label"><span class="phase__count">03/06</span> Prozess <span class="badge badge--real">Belegt</span></p>
+            <h3>Netzwerkschichten</h3>
+            <p>Faltung und Pooling verdichten das Bild zu immer kleineren, tieferen Merkmalskarten. In der Masterarbeit wurden verschiedene Netzarchitekturen bewertet.</p>
+            <ul class="tech" aria-label="Technologien"><li>CNNs</li><li>Deep Learning</li></ul>
+          </li>
+          <li class="phase" data-phase="3">
+            <p class="phase__label"><span class="phase__count">04/06</span> Problem <span class="badge badge--real">Belegt</span></p>
+            <h3>Weniger Trainingsdaten</h3>
+            <p>Kernfrage der Masterarbeit: Wie lässt sich der Bedarf an Trainingsdaten reduzieren? Ansatz: Deep Metric Learning. Rechts die Klassifikation mit Beispielwerten.</p>
+            <ul class="tech" aria-label="Technologien"><li>Deep Metric Learning</li></ul>
+          </li>
+          <li class="phase" data-phase="4">
+            <p class="phase__label"><span class="phase__count">05/06</span> Prozess <span class="badge badge--sim">Illustrativ</span></p>
+            <h3>Bewerten</h3>
+            <p>Vorhersage gegen Wahrheit: Eine Konfusionsmatrix zeigt, wo das Modell verwechselt. Matrix und Werte sind illustrativ, keine Messergebnisse.</p>
+          </li>
+          <li class="phase" data-phase="5">
+            <p class="phase__label"><span class="phase__count">06/06</span> Lösung <span class="badge badge--real">Belegt</span></p>
+            <h3>Klein und schnell für den Einsatz</h3>
+            <p>Bachelorarbeit: ein ressourceneffizientes CNN für große Bildmengen. Pruning reduziert den Speicherbedarf, Quantisierung beschleunigt die Inferenz.</p>
+            <ul class="tech" aria-label="Technologien"><li>Pruning</li><li>Quantisierung</li></ul>
+          </li>
+          </ol>
+          <p class="chapter__links"><a href="https://github.com/hsa-ees/asterics/blob/master/tools/as-automatics/main_gui.py" target="_blank" rel="noopener">ASTERICS-GUI auf GitHub</a><a href="https://www.youtube.com/watch?v=KgFjAnue5lo" target="_blank" rel="noopener">ASTERICS-GUI im Video</a></p>
+          <div class="chapter__ui"></div>
           </article>
-          <article id="welt-vision" class="worlds__static-item">
-            <p class="kicker">B · Studium · Master- und Bachelorarbeit</p>
-            <h3>Der Weg eines Bildes durch ein CNN</h3>
-            <p>Ein Bauteilbild wird gefiltert, zu Merkmalskarten verdichtet, klassifiziert, bewertet und für den Einsatz komprimiert.</p>
-            <ol class="bullets">
-              <li><strong>Bild als Input:</strong> Ein prozedural erzeugtes Bauteil (Flansch mit Kratzer) als Pixelraster. Höhe und Helligkeit entsprechen dem Grauwert.</li>
-              <li><strong>Feature Extraction:</strong> Ein 3×3-Kernel wandert über das Bild. Die erste Merkmalskarte wird hier tatsächlich im Browser berechnet (Sobel-Kantenfilter).</li>
-              <li><strong>Netzwerkschichten:</strong> Faltung und Pooling verdichten das Bild schrittweise zu immer kleineren, tieferen Merkmalskarten.</li>
-              <li><strong>Klassifikation:</strong> Die Merkmale fließen in eine vollständig verbundene Schicht, Softmax liefert Klassenwahrscheinlichkeiten. Beispielwerte.</li>
-              <li><strong>Model Evaluation:</strong> Eine Konfusionsmatrix vergleicht Vorhersage und Wahrheit. Praxisbezug: Bewertung verschiedener Netzarchitekturen in der Masterarbeit. Matrix und Werte illustrativ.</li>
-              <li><strong>Deployment:</strong> Pruning entfernt schwache Verbindungen, Quantisierung speichert Gewichte mit weniger Bit. Beides war Thema der Bachelorarbeit, die Darstellung ist schematisch.</li>
-            </ol>
-            <p class="muted">Bild, Klassen und alle Zahlenwerte sind Beispiele zur Veranschaulichung, keine Projektdaten oder Messergebnisse.</p>
+          <article id="kapitel-efs" class="chapter" data-chapter="efs" data-world="lidar" style="--accent: #5eead4">
+          <header class="chapter__head">
+            <p class="chapter__kicker"><span class="chapter__no">02</span>Werkstudent | Praktikum</p>
+            <h2>Punktwolken verstehen</h2>
+            <p class="chapter__org"><a href="https://efs-techhub.com/" target="_blank" rel="noopener">e:fs TechHub GmbH</a></p>
+            <p class="chapter__role">Werkstudent | Praktikum</p>
+            <p class="chapter__meta">04/2020 – 10/2021 · Gaimersheim</p>
+            <p class="chapter__intro">LiDAR-Punktwolken vom Rohdatensatz bis zum segmentierten Ergebnis, dazu die Optimierung digitaler Stadtmodelle.</p>
+          </header>
+          <ol class="chapter__phases">
+          <li class="phase" data-phase="0">
+            <p class="phase__label"><span class="phase__count">01/04</span> Ausgangspunkt <span class="badge badge--sim">Illustrativ</span></p>
+            <h3>Rohe Punktwolke</h3>
+            <p>Ein LiDAR-Scan liefert Millionen unsortierter 3D-Punkte, noch ohne Bedeutung. Rechts eine prozedural erzeugte Straßenszene.</p>
+            <ul class="tech" aria-label="Technologien"><li>LiDAR</li></ul>
+          </li>
+          <li class="phase" data-phase="1">
+            <p class="phase__label"><span class="phase__count">02/04</span> Prozess <span class="badge badge--real">Belegt</span></p>
+            <h3>Data-Labeling-Pipeline</h3>
+            <p>Aufbau von Data-Labeling-Pipelines für die Verarbeitung von LiDAR-Punktwolken: Punkte erhalten Klassen, aus Rohdaten werden Trainingsdaten.</p>
+            <ul class="tech" aria-label="Technologien"><li>Data-Labeling-Pipelines</li></ul>
+          </li>
+          <li class="phase" data-phase="2">
+            <p class="phase__label"><span class="phase__count">03/04</span> Werkzeuge <span class="badge badge--real">Belegt</span></p>
+            <h3>Segmentierung mit Deep Learning</h3>
+            <p>Segmentierung von LiDAR-Punktwolken mit Deep-Learning-Verfahren: Das Netz ordnet jedem Punkt eine Klasse zu.</p>
+            <ul class="tech" aria-label="Technologien"><li>Deep Learning</li><li>Segmentierung</li></ul>
+          </li>
+          <li class="phase" data-phase="3">
+            <p class="phase__label"><span class="phase__count">04/04</span> Lösung <span class="badge badge--real">Belegt</span></p>
+            <h3>Digitales Stadtmodell</h3>
+            <p>Optimierung digitaler Stadtmodelle mit der FME Software Suite: aus Punkten werden saubere Gebäudekörper.</p>
+            <ul class="tech" aria-label="Technologien"><li>FME Software Suite</li></ul>
+          </li>
+          </ol>
+          <div class="chapter__ui"></div>
           </article>
-          <article id="welt-nlp" class="worlds__static-item">
-            <p class="kicker">C · Kenntnisse · Darstellung illustrativ</p>
-            <h3>Vom Satz zur Klasse</h3>
-            <p>Eigener Satz rein, Tokens raus: Repräsentation, Verarbeitung im Netz und Klassenergebnis, Schritt für Schritt im Raum.</p>
-            <ol class="bullets">
-              <li><strong>Texteingabe:</strong> Ein Satz wird eingegeben. Alles läuft im Browser, nichts wird gesendet.</li>
-              <li><strong>Tokenisierung:</strong> Der Satz zerfällt in Tokens: Wörter, Zahlen und Satzzeichen.</li>
-              <li><strong>Textrepräsentation:</strong> Jedes Token wird zu einem Zahlenvektor. Hier deterministisch aus einem Hash erzeugt, nicht gelernt.</li>
-              <li><strong>Neuronales Netz:</strong> Aufmerksamkeitslinien verbinden Tokens miteinander, Schichten verdichten die Information.</li>
-              <li><strong>Klassifikation:</strong> Ergebnis als Wahrscheinlichkeiten je Klasse. Entschieden wird hier per Stichwort-Lexikon, transparent nachvollziehbar.</li>
-            </ol>
-            <p class="muted">Kenntnisse in Textklassifikation mit LLMs. Die Szene ist eine illustrative Demo ohne echtes Modell und ohne Projektdaten.</p>
+          <article id="kapitel-vaiva" class="chapter" data-chapter="vaiva" data-world="vaiva" style="--accent: #7cc4ff">
+          <header class="chapter__head">
+            <p class="chapter__kicker"><span class="chapter__no">03</span>Werkstudent → Entwickler Virtuelle Probefahrt</p>
+            <h2>Vom Unfall zur virtuellen Probefahrt</h2>
+            <p class="chapter__org"><a href="https://vaiva.io/" target="_blank" rel="noopener">VAIVA GmbH</a></p>
+            <p class="chapter__role">Werkstudent (02/2022 – 06/2022) · Entwickler Virtuelle Probefahrt (seit 06/2022)</p>
+            <p class="chapter__meta">02/2022 – heute · Gaimersheim</p>
+            <p class="chapter__intro">Ein Problem wird schrittweise analysiert, in eine virtuelle Testumgebung übertragen und am Hardware-in-the-Loop-Prüfstand automatisiert getestet. Die Szenen sind illustrativ, die Tätigkeiten belegt.</p>
+            <p class="chapter__note">Anzahl, Lage, Öffnungswinkel und Reichweite der Sensoren sind schematisch, keine Projekt- oder Herstellerwerte.</p>
+          </header>
+          <ol class="chapter__phases">
+          <li class="phase" data-phase="0">
+            <p class="phase__label"><span class="phase__count">01/04</span> Ausgangspunkt <span class="badge badge--real">Belegt</span></p>
+            <h3>Unfall- und Normalfahrdaten</h3>
+            <p>Als Werkstudent: Analyse nationaler und internationaler Unfall- und Normalfahrdaten und grafische Aufbereitung der Ergebnisse. Für das AARU-Projekt (Audi Accident Research Unit) entstanden Qt-Tools zur Visualisierung.</p>
+            <ul class="bullets"><li>Entwicklung und Wartung von Python-Skripten und -Bibliotheken.</li></ul>
+            <ul class="tech" aria-label="Technologien"><li>Python</li><li>Qt C++</li><li>Datenanalyse</li></ul>
+          </li>
+          <li class="phase" data-phase="1">
+            <p class="phase__label"><span class="phase__count">02/04</span> Prozess <span class="badge badge--real">Belegt</span></p>
+            <h3>Rekonstruktion als Simulation</h3>
+            <p>Aus dem Szenario wird eine technische 3D-Repräsentation und daraus eine virtuelle Testumgebung. Simulationskomponenten wie Sensormodelle, Sensoranbindungen und Simulationsframeworks entstehen in C++ und Python auf Basis von FEP und VTD.</p>
+            <ul class="tech" aria-label="Technologien"><li>C++</li><li>Python</li><li>Virtual Test Drive (VTD)</li><li>Functional Engineering Platform (FEP)</li></ul>
+          </li>
+          <li class="phase" data-phase="2">
+            <p class="phase__label"><span class="phase__count">03/04</span> Werkzeuge <span class="badge badge--real">Belegt</span></p>
+            <h3>Ultraschallsensorik</h3>
+            <p>Ultraschallsensoren erfassen Objekte und Personen im Umfeld. Sichtbar: Positionen, Erfassungsrichtungen, räumliche Sektoren und Öffnungswinkel. Entwickelt wurde eine Toolkette, die den Testprozess für Radar- und Ultraschallsensoren am HiL-Prüfstand beschleunigt.</p>
+            <ul class="tech" aria-label="Technologien"><li>Hardware-in-the-Loop</li><li>Radar</li><li>Ultraschall</li></ul>
+          </li>
+          <li class="phase" data-phase="3">
+            <p class="phase__label"><span class="phase__count">04/04</span> Lösung <span class="badge badge--real">Belegt</span></p>
+            <h3>Automatisiert am Prüfstand</h3>
+            <p>Automatisierungslösungen auf Basis von C/C++ und JSON: über 90 % der HiL-Tests laufen automatisiert. Dazu kommen Integration und Test der Simulationen am HiL sowie Wartung der Toolketten für Sensoreinspeisung und virtuelle Testumgebung.</p>
+            <ul class="bullets"><li>Automatisierung von Tests und wiederkehrenden Prüfabläufen am HiL mit Python und C/C++.</li><li>Analyse und Optimierung bestehender HiL-Prozesse, Aufnahme und Bewertung technischer und funktionaler Anforderungen.</li></ul>
+            <ul class="tech" aria-label="Technologien"><li>C/C++</li><li>JSON</li><li>Testautomatisierung</li></ul>
+          </li>
+          </ol>
+          <div class="chapter__extra"><h3>Zusammenarbeit</h3><ul class="bullets"><li>Abstimmung mit Tier-1-Zulieferern zu Testschnittstellen für Sensoren.</li><li>Koordination, fachliche Unterstützung und Review der Arbeitsergebnisse von Kolleginnen und Kollegen zur Sicherstellung von Qualität und Prozesskonformität.</li><li>Abstimmung, Priorisierung und Koordination von Aktivitäten und Sprint-Tickets mit den Product Ownern.</li></ul></div>
+          <div class="chapter__ui"></div>
           </article>
-          <article id="welt-lifecycle" class="worlds__static-item">
-            <p class="kicker">D · Studium &amp; Praxis</p>
-            <h3>Development → Training → Evaluation → Deployment</h3>
-            <p>Daten zirkulieren durch alle vier Phasen. Jede Station zeigt, wo dafür praktische Erfahrung besteht.</p>
-            <ol class="bullets">
-              <li><strong>Überblick:</strong> Ein geschlossener Kreislauf: Erkenntnisse aus dem Einsatz fließen zurück in die Entwicklung.</li>
-              <li><strong>Development:</strong> Daten aufbereiten und labeln: Data-Labeling-Pipelines für LiDAR-Punktwolken (e:fs TechHub) und Aufbereitung industrieller Bilddaten (Masterarbeit).</li>
-              <li><strong>Training:</strong> Deep Metric Learning zur Reduzierung des Trainingsdatenbedarfs (Masterarbeit), Segmentierung von LiDAR-Punktwolken mit Deep Learning (e:fs TechHub), CNN (Bachelorarbeit).</li>
-              <li><strong>Evaluation:</strong> Bewertung verschiedener neuronaler Netzarchitekturen (Masterarbeit).</li>
-              <li><strong>Deployment:</strong> Modelle für den Einsatz verkleinern und beschleunigen: Pruning und Quantisierung (Bachelorarbeit). Verwandt: hardwarebeschleunigte Bildverarbeitung mit einem Systemgenerator (Studienprojekt ASTERICS).</li>
-            </ol>
-            <p class="muted">Der Kreislauf ist eine Prinzipdarstellung. Die Stationstexte nennen nur belegte Erfahrungen, keine Kennzahlen.</p>
-          </article>          <!-- STATIC_WORLDS_END -->
+          <article id="kapitel-kameni" class="chapter" data-chapter="kameni" data-world="automation" style="--accent: #3dd9f5">
+          <header class="chapter__head">
+            <p class="chapter__kicker"><span class="chapter__no">04</span>Nebenberufliche Tätigkeit</p>
+            <h2>Abläufe, die sich selbst erledigen</h2>
+            <p class="chapter__org"><a href="https://www.kameni-immo.com/" target="_blank" rel="noopener">Kameni Immo GmbH</a></p>
+            <p class="chapter__role">Automatisierung &amp; Digitalisierung (Nebentätigkeit)</p>
+            <p class="chapter__meta">seit mehr als 4 Jahren</p>
+            <p class="chapter__intro">Parallel zur Hauptbeschäftigung: Telefonie, Formulare und Daten werden über Workflow-Plattformen verbunden, Webseiten und Portale entstehen mit KI-Unterstützung.</p>
+          </header>
+          <ol class="chapter__phases">
+          <li class="phase" data-phase="0">
+            <p class="phase__label"><span class="phase__count">01/03</span> Ausgangspunkt <span class="badge badge--real">Belegt</span></p>
+            <h3>Viele Kanäle</h3>
+            <p>Anrufe, Formulare und Datensätze kommen aus unterschiedlichen Quellen. Die Telefonanlage wurde mit Make und Sipgate automatisiert.</p>
+            <ul class="tech" aria-label="Technologien"><li>Make</li><li>Sipgate</li><li>Fillout</li></ul>
+          </li>
+          <li class="phase" data-phase="1">
+            <p class="phase__label"><span class="phase__count">02/03</span> Prozess <span class="badge badge--real">Belegt</span></p>
+            <h3>Workflows verbinden</h3>
+            <p>Prozessautomatisierung mit n8n, Make und Zite, Betrieb von n8n mit Docker. Kleine Skripte und digitale Workflows beschleunigen Arbeitsabläufe. No-Code- und Low-Code-Plattformen wie Fillout und Airtable werden verknüpft, ClickUp ist im Arbeitsalltag im Einsatz.</p>
+            <ul class="tech" aria-label="Technologien"><li>n8n</li><li>Docker</li><li>Zite</li><li>Airtable</li><li>ClickUp</li></ul>
+          </li>
+          <li class="phase" data-phase="2">
+            <p class="phase__label"><span class="phase__count">03/03</span> Lösung <span class="badge badge--real">Belegt</span></p>
+            <h3>Webseiten und CRM-Portal</h3>
+            <p>Webseiten entstehen mit KI-Unterstützung durch Claude und Codex, ohne manuelle Code-Implementierung. Die Webseite für Partner und das CRM-Portal werden weiterentwickelt.</p>
+            <ul class="tech" aria-label="Technologien"><li>Claude</li><li>Codex</li><li>CRM</li></ul>
+          </li>
+          </ol>
+          <p class="chapter__links"><a href="https://dkameniimmo.zite.so/" target="_blank" rel="noopener">Beispiel: dkameniimmo.zite.so</a><a href="https://github.com/temkeng/n8n-local" target="_blank" rel="noopener">Eigenes Projekt: n8n-local (Docker Compose, PostgreSQL)</a></p>
+          <div class="chapter__ui"></div>
+          </article>
+          <article id="kapitel-nlp" class="chapter" data-chapter="nlp" data-world="nlp" style="--accent: #3dd9f5">
+          <header class="chapter__head">
+            <p class="chapter__kicker"><span class="chapter__no">05</span>Kenntnisse · illustrative Demo</p>
+            <h2>Vom Satz zur Klasse</h2>
+            
+            <p class="chapter__role">Textklassifikation mit LLMs</p>
+            
+            <p class="chapter__intro">Wie aus einem Satz eine Klassenentscheidung wird. Die Szene ist eine Demo mit transparentem Stichwort-Lexikon, kein echtes Modell und keine Projektdaten.</p>
+          </header>
+          <ol class="chapter__phases">
+          <li class="phase" data-phase="0">
+            <p class="phase__label"><span class="phase__count">01/05</span> Ausgangspunkt <span class="badge badge--sim">Illustrativ</span></p>
+            <h3>Texteingabe</h3>
+            <p>Ein Satz kommt herein. Optional können Sie unten einen eigenen eingeben, er bleibt im Browser.</p>
+          </li>
+          <li class="phase" data-phase="1">
+            <p class="phase__label"><span class="phase__count">02/05</span> Prozess <span class="badge badge--sim">Illustrativ</span></p>
+            <h3>Tokenisierung</h3>
+            <p>Der Satz zerfällt in Tokens: Wörter, Zahlen und Satzzeichen.</p>
+          </li>
+          <li class="phase" data-phase="2">
+            <p class="phase__label"><span class="phase__count">03/05</span> Prozess <span class="badge badge--sim">Illustrativ</span></p>
+            <h3>Repräsentation</h3>
+            <p>Jedes Token wird zu einem Zahlenvektor, hier deterministisch aus einem Hash statt gelernt.</p>
+          </li>
+          <li class="phase" data-phase="3">
+            <p class="phase__label"><span class="phase__count">04/05</span> Werkzeuge <span class="badge badge--sim">Illustrativ</span></p>
+            <h3>Neuronales Netz</h3>
+            <p>Aufmerksamkeitslinien verbinden Tokens, Schichten verdichten die Information.</p>
+            <ul class="tech" aria-label="Technologien"><li>LLMs</li><li>Python</li><li>Jupyter Notebook</li></ul>
+          </li>
+          <li class="phase" data-phase="4">
+            <p class="phase__label"><span class="phase__count">05/05</span> Lösung <span class="badge badge--sim">Illustrativ</span></p>
+            <h3>Klassifikation</h3>
+            <p>Wahrscheinlichkeiten je Klasse. Entschieden wird per Stichwort-Lexikon, nachvollziehbar statt Black Box.</p>
+          </li>
+          </ol>
+          <div class="chapter__ui"></div>
+          </article>
+          <!-- STORY_END -->
         </div>
       </div>
     </section>
@@ -281,7 +324,7 @@
     <!-- KOMPETENZEN -->
     <section id="kompetenzen" class="section" aria-labelledby="kompetenzen-title">
       <div class="section__head">
-        <span class="section__no">05</span>
+        <span class="section__no">03</span>
         <h2 id="kompetenzen-title">Kompetenzen</h2>
       </div>
       <div class="skills">
@@ -321,38 +364,60 @@
       </div>
     </section>
 
-    <!-- PROJEKTE / STUDIUM -->
+    <!-- SPRACHEN -->
+    <section id="sprachen" class="section" aria-labelledby="sprachen-title">
+      <div class="section__head">
+        <span class="section__no">04</span>
+        <h2 id="sprachen-title">Sprachen</h2>
+      </div>
+      <ul class="langs">
+        <li class="lang reveal" style="--lvl: 5">
+          <svg class="lang__flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg>
+          <div class="lang__body">
+            <h3>Französisch</h3>
+            <p class="lang__level">Muttersprache</p>
+            <span class="lang__scale" role="img" aria-label="Muttersprache: 5 von 5 Stufen"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </li>
+        <li class="lang reveal" style="--lvl: 4">
+          <svg class="lang__flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>
+          <div class="lang__body">
+            <h3>Deutsch</h3>
+            <p class="lang__level">Verhandlungssicher</p>
+            <span class="lang__scale" role="img" aria-label="Verhandlungssicher: 4 von 5 Stufen"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </li>
+        <li class="lang reveal" style="--lvl: 3">
+          <svg class="lang__flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk-c"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-c)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+          <div class="lang__body">
+            <h3>Englisch</h3>
+            <p class="lang__level">Gute Kenntnisse</p>
+            <span class="lang__scale" role="img" aria-label="Gute Kenntnisse: 3 von 5 Stufen"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </li>
+      </ul>
+      <p class="langs__note">Die Skala veranschaulicht die angegebene Einstufung; es handelt sich nicht um zertifizierte Niveaus.</p>
+    </section>
+
+    <!-- ABSCHLÜSSE & PROJEKTE -->
     <section id="projekte" class="section" aria-labelledby="projekte-title">
       <div class="section__head">
-        <span class="section__no">06</span>
-        <h2 id="projekte-title">Studium &amp; Projekte</h2>
+        <span class="section__no">05</span>
+        <h2 id="projekte-title">Abschlüsse &amp; Projekte</h2>
       </div>
       <div class="edu">
         <article class="card reveal">
           <p class="kicker">03/2020 – 09/2022 · <a href="https://www.tha.de/" target="_blank" rel="noopener">Technische Hochschule Augsburg</a></p>
           <h3>Master of Science Informatik</h3>
           <p class="muted">Vertiefung Data Science</p>
-          <div class="work">
-            <h4>Masterarbeit</h4>
-            <p>Deep-Learning-Methoden zur Reduzierung von Trainingsdaten für die Klassifikation industrieller Bilddaten: Aufbereitung industrieller Bilddaten, Bewertung neuronaler Netzarchitekturen und Reduzierung des Trainingsdatenbedarfs durch Deep Metric Learning.</p>
-          </div>
-          <div class="work">
-            <h4>Studienprojekt: Hardwarebeschleunigte Computer-Vision-Systeme</h4>
-            <p>Systemgenerator zur Beschreibung von Bild- und Videoverarbeitungssystemen über kompakte Python-Skripte sowie die grafische Oberfläche ASTERICS-GUI mit PyQt (Open Source).</p>
-            <p class="links">
-              <a href="https://github.com/hsa-ees/asterics/blob/master/tools/as-automatics/main_gui.py" target="_blank" rel="noopener">Code auf GitHub</a>
-              <a href="https://www.youtube.com/watch?v=KgFjAnue5lo" target="_blank" rel="noopener">Video ansehen</a>
-            </p>
-          </div>
+          <p>Masterarbeit: Deep-Learning-Methoden zur Reduzierung von Trainingsdaten für die Klassifikation industrieller Bilddaten.</p>
+          <p>Studienprojekt: Hardwarebeschleunigte Computer-Vision-Systeme (ASTERICS).</p>
         </article>
         <article class="card reveal">
           <p class="kicker">10/2016 – 02/2020 · <a href="https://www.uni-augsburg.de/" target="_blank" rel="noopener">Universität Augsburg</a></p>
           <h3>Bachelor of Science Informatik</h3>
           <p class="muted">Nebenfach Mathematik</p>
-          <div class="work">
-            <h4>Bachelorarbeit</h4>
-            <p>Ressourceneffizientes Convolutional Neural Network: geringer Speicherbedarf durch Pruning und schnellere Inferenz durch Quantisierung, ausgelegt für große Bildmengen.</p>
-          </div>
+          <p>Bachelorarbeit: Ressourceneffizientes Convolutional Neural Network.</p>
         </article>
         <article class="card card--small reveal">
           <h3>Access Risk Tool (ART)</h3>
@@ -370,7 +435,7 @@
     <!-- EHRENAMT -->
     <section id="ehrenamt" class="section section--volunteer" aria-labelledby="ehrenamt-title">
       <div class="section__head">
-        <span class="section__no">07</span>
+        <span class="section__no">06</span>
         <h2 id="ehrenamt-title">Ehrenamtliches Engagement</h2>
       </div>
       <p class="section__intro reveal">Unentgeltlich und in der Freizeit: Weitergabe von Wissen und Unterstützung der Gemeinschaft.</p>
@@ -404,7 +469,7 @@
     <!-- KONTAKT -->
     <section id="kontakt" class="section section--contact" aria-labelledby="kontakt-title">
       <div class="section__head">
-        <span class="section__no">08</span>
+        <span class="section__no">07</span>
         <h2 id="kontakt-title">Kontakt</h2>
       </div>
       <div class="contact reveal">
@@ -423,7 +488,6 @@
           </a>
         </div>
         <dl class="facts">
-          <div><dt>Sprachen</dt><dd>Französisch (Muttersprache) · Deutsch (verhandlungssicher) · Englisch (gute Kenntnisse)</dd></div>
           <div><dt>In Weiterbildung</dt><dd>Databricks und PySpark (Selbststudium)</dd></div>
           <div><dt>Region</dt><dd>Raum Ingolstadt, Bayern</dd></div>
         </dl>

@@ -276,7 +276,9 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   const pointer = new THREE.Vector2();
   const pointerSmooth = new THREE.Vector2();
   let hudCb: ((hud: { angle: number; points: number; speed: number }) => void) | null = null;
-  const clock = new THREE.Clock();
+  // Eigene Uhr statt des veralteten THREE.Clock
+  let lastT = performance.now();
+  const clock = { getDelta: () => { const n = performance.now(); const dt = (n - lastT) / 1000; lastT = n; return dt; } };
   let elapsed = 0;
   let offset = 0;
   let raf = 0;

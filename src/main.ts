@@ -1,8 +1,9 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import './style.css';
-import './worlds/worlds.css';
-import { initWorlds } from './worlds/controller';
+import './styles/components.css';
+import './styles/story.css';
+import { initStory } from './story/controller';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -100,18 +101,23 @@ const onScroll = () => {
   sceneApi?.setProgress(p);
   const docP = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   if (bar) bar.style.transform = `scaleX(${docP})`;
-  const idx = Math.round(p * (sections.length - 1));
-  const activeId = sectionIds[idx];
+  // Aktiver Abschnitt: der letzte, dessen Oberkante die Bildschirmmitte passiert hat
+  const mid = window.innerHeight * 0.5;
+  let activeId = sectionIds[0];
+  sections.forEach((s, i) => {
+    if (s.getBoundingClientRect().top <= mid) activeId = sectionIds[i];
+  });
+  void p;
   navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${activeId}`));
 };
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 onScroll();
 
-// ---------- Kompetenz-Welten ----------
+// ---------- Story: scrollgesteuerte Stationen ----------
 const bgCanvas = canvas;
 let stageVisible = false;
-initWorlds({
+initStory({
   mobile,
   reducedMotion,
   hasWebGL,

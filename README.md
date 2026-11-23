@@ -1,5 +1,7 @@
 # MA35 · Thibaut Temkeng
 
+![Stationen-Story: VAIVA, Ultraschallsensorik](docs/screenshots/vaiva-2.jpg)
+
 Persönliche Portfolio-Webseite mit echter 3D-Szene ("Virtuelle Probefahrt": LiDAR-Punktwolke, Radar-Fächer, Ultraschallwellen). Sie ist komplett statisch und läuft kostenlos auf **GitHub Pages**.
 
 - Stack: Vite, TypeScript, Three.js (eigene GLSL-Shader), GSAP, selbst gehostete Schriften (OFL)
@@ -13,27 +15,27 @@ Persönliche Portfolio-Webseite mit echter 3D-Szene ("Virtuelle Probefahrt": LiD
 npm install
 npm run dev          # Entwicklung: http://localhost:5173
 npm run build        # Produktions-Build nach dist/
-npm run preview:subpath   # Simuliert GitHub Pages unter http://localhost:4321/ma35-website/
+npm run preview:subpath   # Simuliert GitHub Pages unter http://localhost:4321/Webseite/
 ```
 
 ## Auf GitHub Pages veröffentlichen
 
 Voraussetzung: kostenloses GitHub-Konto. Mit GitHub Free funktioniert Pages nur für **öffentliche** Repositories.
 
-1. Auf GitHub ein neues **öffentliches** Repository anlegen, z. B. `ma35-website`.
+1. Auf GitHub ein neues **öffentliches** Repository anlegen, z. B. `Webseite`.
    - Soll die Seite direkt unter `https://<benutzername>.github.io/` erscheinen, das Repository `<benutzername>.github.io` nennen.
-2. Projekt hochladen (im Ordner `ma35-website`):
+2. Projekt hochladen (im Projektordner):
    ```bash
    git init
    git add .
    git commit -m "MA35 Webseite"
    git branch -M main
-   git remote add origin https://github.com/<benutzername>/ma35-website.git
+   git remote add origin https://github.com/<benutzername>/Webseite.git
    git push -u origin main
    ```
 3. Auf GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions** wählen.
 4. Der Workflow `.github/workflows/deploy.yml` startet bei jedem Push auf `main` automatisch (Reiter **Actions**). Nach ca. 1 Minute ist die Seite online unter
-   `https://<benutzername>.github.io/ma35-website/`.
+   `https://<benutzername>.github.io/Webseite/`.
 
 Es muss nichts am Base-Pfad angepasst werden: Der Build nutzt relative Pfade (`base: './'`) und funktioniert dadurch unter `/`, unter `/<repo>/` und unter einer Custom Domain.
 
@@ -62,3 +64,21 @@ Bewusst **nicht** veröffentlicht, weil Repository und Seite öffentlich sind: T
 | gsap | GSAP Standard "no charge" License (kostenlos, auch kommerziell) |
 | vite, typescript | MIT, Apache-2.0 |
 | @fontsource-variable/inter, space-grotesk | SIL Open Font License 1.1 |
+
+## Aufbau der Seite (Cinematic One-Page)
+
+- **Stationen-Story** (`#story`): Links stehen die Kapiteltexte, rechts läuft eine 3D-Bühne mit. Die Textphase, die die Lesezeile kreuzt, steuert die Animationsphase, vorwärts wie rückwärts. Es sind keine Klicks nötig. Zwischen den Kapiteln löst sich die Szene per Shader-Dissolve auf und die nächste baut sich auf.
+- **Kapitel:** 01 Studium (Bildverarbeitung) · 02 e:fs TechHub (LiDAR) · 03 VAIVA (Unfallszenario → Rekonstruktion → Ultraschall → HiL) · 04 Kameni Immo (Nebenberuf, Automatisierung) · 05 Textklassifikation (Demo).
+- **Inhalte ändern:** `src/story/chapters.ts` bearbeiten, dann `node scripts/gen-story.mjs` ausführen. Das Skript schreibt den Text auch als statisches HTML in `index.html`, damit er ohne JavaScript lesbar und für Suchmaschinen sichtbar ist.
+- **Optionale Bedienung:** Kapitel-Leiste rechts zum Springen, „Phase erneut abspielen“ und Ziehen zum Drehen der Szene.
+- Screenshots: `docs/screenshots/`.
+
+## Umbenennung in „Webseite“
+
+Lokal tragen Paketname und Vorschau-Pfad bereits den neuen Namen. Durch den relativen Base-Pfad (`base: './'`) gibt es keine hart codierten Repository-Pfade im Build.
+
+- **GitHub-Repository umbenennen** (Settings → General → Repository name, oder `gh repo rename Webseite`):
+  - Die Seite zieht von `…github.io/ma35-website/` nach `…github.io/Webseite/` um.
+  - Die alte Pages-Adresse wird nicht weitergeleitet. Für das Repository selbst leitet GitHub Git-Zugriffe auf den alten Namen weiter.
+  - Danach `git remote set-url origin https://github.com/<benutzername>/Webseite.git` ausführen.
+- **Lokalen Ordner umbenennen:** Alle Programme schließen, die den Ordner offen haben (Editor, Terminal, Claude), dann `Rename-Item C:\GitHub\ma35-website Webseite`.

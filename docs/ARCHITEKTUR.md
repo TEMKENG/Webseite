@@ -91,3 +91,28 @@ Stand: 2026-11-19. Grundlage: offizielle GitHub-Dokumentation (am selben Tag abg
 - Höchstens zwei WebGL-Kontexte (Hintergrund und Bühne). Der Hintergrund pausiert, solange die Bühne sichtbar ist, und wird auf Smartphones ausgeblendet.
 - Weltwechsel gibt Geometrien, Materialien und Texturen frei. Pixel-Ratio der Bühne auf Smartphones ≤ 1,25.
 - Jede Welt ist ein eigener Chunk (5–12 KB), `three` liegt in einem gemeinsamen Chunk. Es gibt keine neuen Abhängigkeiten, kein Backend und keine externen Dienste. Die Seite bleibt mit GitHub Pages Free kompatibel.
+
+
+## 7. Cinematic One-Page (Branch `feature/cinematic-one-page-experience`, 2026-11-23)
+
+Die Kompetenz-Welten mit Tabs und Schritt-Buttons sind durch eine scrollgesteuerte Story ersetzt. Es gibt kein Scroll-Hijacking: Die Seite scrollt normal, die Bühne reagiert nur.
+
+| Baustein | Datei | Zweck |
+|---|---|---|
+| Inhalte | `src/story/chapters.ts` → `scripts/gen-story.mjs` | Einzige Quelle für Kapitel, Phasen, Technologien und Kennzeichnung „Belegt/Illustrativ“. Daraus wird statisches HTML in `index.html` erzeugt |
+| Steuerung | `src/story/controller.ts` | Lesezeile (50 % Desktop, unter der Bühne auf Smartphones) → Kapitel/Phase. Lazy-Loading der Welt-Chunks, HUD, Fortschrittsleiste, Pausieren außerhalb des Sichtbereichs |
+| Bühne | `src/worlds/stage.ts` | Ein Renderer. Kapitelwechsel als Noise-Dissolve über zwei Render-Targets mit Scan-Kante, alte Kamera fährt hinein, neue zoomt heran. Dauerhafte Partikel-Atmosphäre in Kapitelfarbe. Bildversatz (`setViewOffset`) stellt die Szene rechts neben den Text |
+| Welten | `vision.ts`, `lidar.ts`, `vaiva.ts`, `automation.ts`, `nlp.ts` | Je Station eine eigene Inszenierung mit 3 bis 6 Phasen (Ausgangspunkt → Prozess/Werkzeuge → Lösung) |
+| Sensorik | `src/worlds/sensor-geometry.ts`, `src/data/sensors.ts` | Ultraschallsektoren (schematisch, Zahlen nur bei dokumentierter Quelle) |
+
+**Neue Abhängigkeit:** keine. `MeshSurfaceSampler` stammt aus `three/addons` (MIT, Teil des three-Pakets).
+
+**Validierung** (Headless-Chrome mit SwiftShader, 1440×900 und 390×844):
+
+| Prüfung | Ergebnis |
+|---|---|
+| Build | `tsc` und `vite build` fehlerfrei |
+| Pfade `/Webseite/` und `/` | Alle 30 Dateien Status 200, 404-Seite greift |
+| Alle 22 Phasen in 5 Kapiteln, inkl. Kapitelübergängen | Keine Konsolen- oder Seitenfehler |
+| Smartphone | Kein horizontaler Überlauf (390 px), Bühne oben, Text darunter |
+| `prefers-reduced-motion` | Endzustand jeder Phase sofort, keine Übergänge |

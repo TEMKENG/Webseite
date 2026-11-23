@@ -86,7 +86,7 @@ export const createNlp: WorldFactory = (ctx) => {
   // ---------- Bedienung ----------
   const form = document.createElement('form');
   form.className = 'nlp-form';
-  form.innerHTML = `<label for="nlp-input">Eigener Satz (bleibt im Browser)</label>
+  form.innerHTML = `<label for="nlp-input">Optional: eigener Satz (bleibt im Browser)</label>
     <div class="nlp-form__row"><input id="nlp-input" type="text" maxlength="80" autocomplete="off" spellcheck="false" /><button class="chip-btn" type="submit">Analysieren</button></div>
     <div class="nlp-presets" role="group" aria-label="Beispielsätze"></div>
     <div class="nlp-result" role="status"></div>`;
@@ -433,15 +433,14 @@ export const createNlp: WorldFactory = (ctx) => {
     if (ctx.reducedMotion) tl.progress(1);
   };
 
-  let setStepUi: ((i: number) => void) | undefined;
   let fontsReady = false;
   let disposed = false;
   const run = (text: string) => {
     const t = text.trim() || PRESETS[0];
     const doIt = () => {
       build(t);
-      go(1);
-      setStepUi?.(1);
+      // Aktuelle Phase mit dem neuen Satz erneut abspielen (Scrollposition bestimmt die Phase)
+      go(Math.max(1, step));
     };
     if (fontsReady) doIt();
     else
@@ -467,8 +466,8 @@ export const createNlp: WorldFactory = (ctx) => {
     setStep(i) {
       if (i !== step) go(i);
     },
-    bindStepUi(fn) {
-      setStepUi = fn;
+    replay() {
+      if (step >= 0) go(step);
     },
     update(_dt, t) {
       if (arcMat) arcMat.uniforms.uTime.value = t;

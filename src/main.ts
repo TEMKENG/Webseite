@@ -1,4 +1,7 @@
 import './style.css';
+import './styles/components.css';
+import './styles/story.css';
+import { initStory } from './story/controller';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import { mountSensors } from './visuals';
@@ -67,7 +70,8 @@ const pauseButton = document.querySelector<HTMLButtonElement>('.sensor__pause');
 let sceneLoading: Promise<void> | null = null;
 let paused = false;
 let sceneInView = true;
-const syncScene = () => sceneApi?.setPaused(paused || sensor?.dataset.view !== 'scene' || !sceneInView);
+let storyVisible = false;
+const syncScene = () => sceneApi?.setPaused(paused || sensor?.dataset.view !== 'scene' || !sceneInView || storyVisible);
 const loadScene = () => {
   if (!canvas || !hasWebGL || sceneLoading) return sceneLoading;
   sceneLoading = import('./scene').then(({ createScene }) => {
@@ -120,8 +124,8 @@ if (sensor) new IntersectionObserver(([entry]) => { sceneInView = entry.isInters
 
 // ---------- Scroll-Fortschritt: Kamera + Navigationsleiste ----------
 // Kamera-Stationen sind an die Abschnitte gekoppelt: Hero = 0, Kontakt = 1.
-const sectionIds = ['top', 'profil', 'erfahrung', 'kompetenzen', 'projekte', 'engagement', 'kontakt'];
-const sections = sectionIds.map((id) => (id === 'top' ? document.querySelector<HTMLElement>('.hero') : document.getElementById(id)));
+const sections = [document.querySelector<HTMLElement>('.hero'), ...document.querySelectorAll<HTMLElement>('main > section[id]')].filter((section): section is HTMLElement => !!section);
+const sectionIds = sections.map((section) => section.classList.contains('hero') ? 'top' : section.id);
 
 function scrollProgress(): number {
   const y = window.scrollY + window.innerHeight * 0.4;
@@ -143,8 +147,10 @@ const onScroll = () => {
   sceneApi?.setProgress(p);
   const docP = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   if (bar) bar.style.transform = `scaleX(${docP})`;
-  const idx = Math.round(p * (sections.length - 1));
-  const activeId = sectionIds[idx];
+  let activeId = sectionIds[0];
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= window.innerHeight * 0.5) activeId = sectionIds[index];
+  });
   navLinks.forEach((a) => {
     const active = a.getAttribute('href') === `#${activeId}`;
     a.classList.toggle('is-active', active);
@@ -168,6 +174,12 @@ if (initialHash) {
     onScroll();
   });
 }
+
+// ---------- Cinematic-Stationen: eigene Bühne, höchstens eine aktive 3D-Schleife ----------
+initStory({ mobile, reducedMotion, hasWebGL, onStageVisible(visible) {
+  storyVisible = visible;
+  syncScene();
+} });
 
 // ---------- Pointer bleibt an die echte 3D-Szene gebunden ----------
 if (!mobile && !reducedMotion) {

@@ -2,6 +2,8 @@
 
 Stand: 2026-12-05. Branch: `design/engineering-editorial`.
 
+Dieser Bericht dokumentiert die ursprüngliche Editorial-Variante. Für die spätere Integration in den Cinematic-Branch gilt zusätzlich [CINEMATIC-REDESIGN.md](CINEMATIC-REDESIGN.md).
+
 ## 1. Vollständige Repository-Analyse vor dem ersten Code-Edit
 
 ### Stack und Setup

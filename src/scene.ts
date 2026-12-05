@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createCar } from './three/car';
 
 /**
  * "Virtuelle Probefahrt": eine LiDAR-Punktwolken-Landschaft, ein Fahrzeug aus Linien,
@@ -9,8 +10,9 @@ import * as THREE from 'three';
 export interface SceneApi {
   setProgress(p: number): void;
   setPointer(x: number, y: number): void;
-  onHud(cb: (hud: { angle: number; points: number; speed: number }) => void): void;
+  /** Hält die Animation an, z. B. solange eine 3D-Welt im Bild ist. */
   setPaused(paused: boolean): void;
+  onHud(cb: (hud: { angle: number; points: number; speed: number }) => void): void;
   dispose(): void;
 }
 
@@ -221,65 +223,11 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   });
   scene.add(new THREE.Points(starGeo, starMat));
 
-  // ---------- Fahrzeug aus Linien ----------
-  const car = new THREE.Group();
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.95 });
-  const faintMat = new THREE.LineBasicMaterial({ color: 0x2f6bff, transparent: true, opacity: 0.55 });
-  const glassMat = new THREE.MeshBasicMaterial({ color: 0x0a1a3f, transparent: true, opacity: 0.55, depthWrite: false });
-  const addBox = (w: number, h: number, d: number, x: number, y: number, z: number, mat = lineMat) => {
-    const g = new THREE.BoxGeometry(w, h, d);
-    const fill = new THREE.Mesh(g, glassMat);
-    fill.position.set(x, y, z);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g), mat);
-    edges.position.set(x, y, z);
-    car.add(fill, edges);
-    return edges;
-  };
-  // Karosserie mit abgeschrägter Kabine
-  addBox(1.9, 0.55, 4.4, 0, 0.62, 0);
-  const cabinShape = new THREE.Shape();
-  cabinShape.moveTo(-1.2, 0);
-  cabinShape.lineTo(-0.55, 0.55);
-  cabinShape.lineTo(0.9, 0.55);
-  cabinShape.lineTo(1.5, 0);
-  cabinShape.lineTo(-1.2, 0);
-  const cabinGeo = new THREE.ExtrudeGeometry(cabinShape, { depth: 1.62, bevelEnabled: false });
-  cabinGeo.translate(0, 0, -0.81);
-  cabinGeo.rotateY(Math.PI / 2);
-  const cabin = new THREE.LineSegments(new THREE.EdgesGeometry(cabinGeo), lineMat);
-  const cabinFill = new THREE.Mesh(cabinGeo, glassMat);
-  cabin.position.y = cabinFill.position.y = 0.895;
-  car.add(cabinFill, cabin);
-  const wheels: THREE.Object3D[] = [];
-  for (const [x, z] of [[-0.95, -1.35], [0.95, -1.35], [-0.95, 1.4], [0.95, 1.4]] as const) {
-    const wg = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 14);
-    wg.rotateZ(Math.PI / 2);
-    const w = new THREE.LineSegments(new THREE.EdgesGeometry(wg, 1), faintMat);
-    w.position.set(x, 0.38, z);
-    wheels.push(w);
-    car.add(w);
-  }
-  // Scheinwerfer und Sensorpunkte
-  const glowGeo = new THREE.BufferGeometry();
-  glowGeo.setAttribute(
-    'position',
-    new THREE.Float32BufferAttribute([-0.65, 0.68, -2.22, 0.65, 0.68, -2.22, 0, 0.75, -2.22, -0.7, 0.7, 2.22, 0.7, 0.7, 2.22, 0, 1.47, 0.1], 3),
-  );
-  const glowMat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    uniforms: { uPixelRatio: { value: dpr }, uTime: { value: 0 } },
-    vertexShader: /* glsl */ `uniform float uPixelRatio, uTime; varying float vI;
-      void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv;
-      vI = float(gl_VertexID);
-      gl_PointSize = 260. * uPixelRatio / -mv.z * (vI > 4.5 ? .6 + .4*sin(uTime*6.) : 1.); }`,
-    fragmentShader: /* glsl */ `varying float vI;
-      void main(){ float d = length(gl_PointCoord-.5); float m = pow(smoothstep(.5,0.,d), 2.2);
-      vec3 c = vI > 2.5 && vI < 4.5 ? vec3(1.,.25,.35) : vec3(.6,.82,1.);
-      gl_FragColor = vec4(c, m); }`,
-  });
-  car.add(new THREE.Points(glowGeo, glowMat));
+  // ---------- Fahrzeug aus Linien (gemeinsames Modell) ----------
+  const carModel = createCar(dpr);
+  const car = carModel.group;
+  const wheels = carModel.wheels;
+  const glowMat = carModel.glowMat;
   scene.add(car);
 
   // ---------- Radar-Fächer & Ultraschall ----------
@@ -289,10 +237,10 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
       depthWrite: false,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
-      uniforms: { uTime: { value: 0 }, uSweep: { value: 0 } },
+      uniforms: { uTime: { value: 0 }, uSweep: { value: 0 }, uOpacity: { value: 1 } },
       vertexShader: /* glsl */ `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
       fragmentShader: front
-        ? /* glsl */ `uniform float uTime, uSweep; varying vec2 vP;
+        ? /* glsl */ `uniform float uTime, uSweep, uOpacity; varying vec2 vP;
           void main(){
             float r = length(vP); float a = atan(vP.x, vP.y);
             float edge = smoothstep(.0, .06, .78 - abs(a));
@@ -300,14 +248,14 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
             float beam = exp(-abs(a - uSweep)*14.);
             float grid = smoothstep(.92, 1., fract(r/4. - uTime*.6)) * .5;
             float al = (.05 + beam*.55 + grid*.25) * fade * edge;
-            gl_FragColor = vec4(mix(vec3(.18,.42,1.), vec3(.6,.85,1.), beam), al);
+            gl_FragColor = vec4(mix(vec3(.18,.42,1.), vec3(.6,.85,1.), beam), al * uOpacity);
           }`
-        : /* glsl */ `uniform float uTime; varying vec2 vP;
+        : /* glsl */ `uniform float uTime, uOpacity; varying vec2 vP;
           void main(){
             float r = length(vP);
             float w = smoothstep(.85, 1., fract(r*1.1 - uTime*1.4));
             float fade = smoothstep(3.6, .2, r);
-            gl_FragColor = vec4(.49,.77,1., w*fade*.7);
+            gl_FragColor = vec4(.49,.77,1., w*fade*.7*uOpacity);
           }`,
     });
   const radarMat = fanMat(true);
@@ -328,7 +276,9 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   const pointer = new THREE.Vector2();
   const pointerSmooth = new THREE.Vector2();
   let hudCb: ((hud: { angle: number; points: number; speed: number }) => void) | null = null;
-  const clock = new THREE.Clock();
+  // Eigene Uhr statt des veralteten THREE.Clock
+  let lastT = performance.now();
+  const clock = { getDelta: () => { const n = performance.now(); const dt = (n - lastT) / 1000; lastT = n; return dt; } };
   let elapsed = 0;
   let offset = 0;
   let raf = 0;
@@ -375,6 +325,11 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     car.position.y = Math.sin(elapsed * 9) * 0.012 * motion;
 
     const t = THREE.MathUtils.clamp(smoothProgress, 0, 1);
+    // Das Fahrzeug gehört zum Hero; danach bleibt nur die abstrakte LiDAR-Landschaft
+    const carFade = 1 - THREE.MathUtils.smoothstep(t, 0.06, 0.16);
+    carModel.setOpacity(carFade);
+    radar.visible = ultra.visible = carFade > 0.01;
+    radarMat.uniforms.uOpacity.value = usMat.uniforms.uOpacity.value = carFade;
     camCurve.getPoint(t, camPos);
     tgtCurve.getPoint(t, camTgt);
     camPos.x += pointerSmooth.x * 1.2;
@@ -427,6 +382,9 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     },
     dispose() {
       stop();
+      carModel.dispose();
+      terrainGeo.dispose(); terrainMat.dispose(); starGeo.dispose(); starMat.dispose();
+      radar.geometry.dispose(); radarMat.dispose(); ultra.geometry.dispose(); usMat.dispose();
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
       renderer.dispose();

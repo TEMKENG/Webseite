@@ -19,24 +19,45 @@ npm run build        # Produktions-Build nach dist/
 npm run preview:subpath   # Simuliert GitHub Pages unter http://localhost:4321/Webseite/
 ```
 
+## Git-Workflow
+
+```text
+develop → feature/*, fix/* oder docs/* → Pull Request nach develop
+                                      → Prüfung und Freigabe
+                                      → Release-PR develop → main
+```
+
+Neue Arbeiten beginnen immer auf dem aktuellen Entwicklungsstand, nicht direkt auf `main`. Bereits vorhandene lokale Änderungen vorher prüfen und vom eigenen Commit abgrenzen:
+
+```bash
+git status --short
+git fetch origin
+git switch -c feature/meine-aenderung origin/develop
+# Implementieren, agent.md pflegen, prüfen und nur eigene Änderungen committen.
+git push -u origin feature/meine-aenderung
+gh pr create --base develop --head feature/meine-aenderung
+```
+
+Für Bugfixes bzw. Dokumentationsarbeit entsprechend `fix/*` oder `docs/*` verwenden. Bestehende Feature-Branches dürfen `origin/develop` per Merge nachziehen; kein unnötiger Rebase/Force-Push.
+
+Erst **nach** dem geprüften Merge nach `develop` wird der Release vorbereitet:
+
+```bash
+gh pr create --base main --head develop --title "Release: geprüften Entwicklungsstand veröffentlichen"
+```
+
+Sind `develop` und `main` noch identisch, gibt es keinen Release-PR-Diff. Feature-PRs nicht als Abkürzung direkt nach `main` öffnen. Direkte Entwicklungscommits auf `develop`/`main` und automatische Merges ohne Freigabe sind nicht Teil dieses Ablaufs. Der Merge des Release-PRs nach `main` löst die Veröffentlichung über GitHub Pages aus.
+
 ## Auf GitHub Pages veröffentlichen
 
 Voraussetzung: kostenloses GitHub-Konto. Mit GitHub Free funktioniert Pages nur für **öffentliche** Repositories.
 
-1. Auf GitHub ein neues **öffentliches** Repository anlegen, z. B. `ma35-website`.
+1. Auf GitHub ein neues **öffentliches** Repository anlegen, z. B. `Webseite`.
    - Soll die Seite direkt unter `https://<benutzername>.github.io/` erscheinen, das Repository `<benutzername>.github.io` nennen.
-2. Projekt hochladen (im Ordner `ma35-website`):
-   ```bash
-   git init
-   git add .
-   git commit -m "MA35 Webseite"
-   git branch -M main
-   git remote add origin https://github.com/<benutzername>/ma35-website.git
-   git push -u origin main
-   ```
+2. Änderungen über den oben beschriebenen Ablauf integrieren: Feature-/Fix-/Docs-PR nach `develop`, anschließend Release-PR `develop → main`. Nicht direkt nach `main` pushen.
 3. Auf GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions** wählen.
 4. Der Workflow `.github/workflows/deploy.yml` startet bei jedem Push auf `main` automatisch (Reiter **Actions**). Nach ca. 1 Minute ist die Seite online unter
-   `https://<benutzername>.github.io/ma35-website/`.
+   `https://<benutzername>.github.io/Webseite/`.
 
 Es muss nichts am Base-Pfad angepasst werden: Der Build nutzt relative Pfade (`base: './'`) und funktioniert dadurch unter `/`, unter `/<repo>/` und unter einer Custom Domain.
 

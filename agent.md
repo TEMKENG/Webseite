@@ -6,10 +6,18 @@ Stand: 2026-12-05, Cinematic-Integration von `origin/develop` (`40aa64d`). Einst
 
 Diese Datei ersetzt die **routinemäßige erneute Gesamterkundung**. Zuerst diesen Überblick lesen, dann nur auftragsrelevante Quellen prüfen. Er ist eine gepflegte Landkarte, kein Ersatz für die konkrete Quelldatei vor einem Edit und kein Beweis einer neuen vollständigen Codeprüfung.
 
-1. `git status --short` und `git branch --show-current`: fremde Änderungen respektieren, nicht direkt auf `main` editieren.
+1. `git status --short` und `git branch --show-current`: fremde Änderungen respektieren; nicht direkt auf `develop` oder `main` editieren.
 2. `git log -1 --format='%h %s' -- agent.md`: letzte dokumentierte Pflege feststellen. Falls spätere Commits existieren, deren Dateiliste/Diffs gezielt auf undokumentierte Änderungen prüfen; zusätzlich den aktuellen Arbeitsbaum beachten.
 3. Die passende Zeile der Landkarte unten wählen. Nicht pauschal `node_modules/`, `dist/`, Bilder, die große Hairline-Engine oder das Lockfile einlesen.
 4. Bei einem Widerspruch gewinnt der echte Code. Nur den fraglichen Bereich nachprüfen und diese Datei korrigieren. Einen explizit neu angeforderten Tiefen-Audit transparent von der Nutzung dieser Zusammenfassung unterscheiden.
+
+### Verbindlicher Git-Workflow
+
+- **Entwicklung:** Nach `git fetch origin` neue Branches aus dem aktuellen **`origin/develop`** erzeugen (`feature/*`, `fix/*`, `docs/*`). Vorhandene lokale Nutzeränderungen bewusst abgrenzen, nicht automatisch stagen/stashen/verwerfen.
+- **Integration:** Arbeitsbranch pushen und PR mit **Base `develop`** öffnen. Bestehende Feature-Branches können `origin/develop` per Merge nachziehen; eine bereits gültige Historie nicht allein zur Kosmetik rebasen oder force-pushen.
+- **Release:** Erst nach geprüfter/freigegebener Integration nach `develop` einen separaten PR **`develop → main`** erstellen. Sind die beiden Branches identisch, gibt es noch keinen Release-Diff; keinen Feature-PR direkt nach `main` als Ersatz öffnen.
+- Keine direkten Entwicklungscommits auf `develop`/`main`, kein automatischer Merge allein aufgrund eines PR-Erstellungsauftrags. Push/PR/Merge/Deployment jeweils nur im ausdrücklich beauftragten Umfang; bewusste Nutzer-Ausnahmen haben Vorrang.
+- Der Pages-Workflow deployt `main`; `develop` bleibt Integrationszweig. Vollständiger Ablauf und Befehle im README unter „Git-Workflow“.
 
 ## 2. Produkt und Stack
 
@@ -153,9 +161,9 @@ Vor jeder Fertigmeldung / jedem Code-Commit:
 - [ ] Bei Struktur-/API-/Dateiänderungen die passende Tabelle und den Datenfluss oben korrigieren. Bei neuem Verhalten Fallbacks, Prüfbefehle und Tests anpassen. Historisches UI-Protokoll nicht stillschweigend als aktuelle Architektur behandeln.
 - [ ] Bei Figuränderungen Standalone-HTML regenerieren und statisches Fallback prüfen/nachführen; Kernel/Bench/Lizenz respektieren.
 - [ ] `npm run build`; bei UI/Logik passende Browserprüfungen. Nicht ausgeführte Prüfungen ausdrücklich benennen. Dokumentationsänderungen benötigen keine erneute komplette UI-Testmatrix, wenn Code/Assets unverändert sind.
-- [ ] `git diff --check` auf den eigenen Änderungssatz, Staging-Inhalt und Branch kontrollieren. Kein Push/Merge ohne Auftrag.
+- [ ] `git diff --check`, eigenen Staging-Inhalt und Git-Flow kontrollieren: Feature/Fix/Docs aus `develop`, Integrations-PR nach `develop`, Release-PR `develop → main`. Kein Push/Merge ohne Auftrag.
 - [ ] Kurz melden: Änderung, betroffene Dateien, Prüfstatus und verbleibende Punkte. Diese Landkarte aktuell halten, nicht mit fortlaufenden Sitzungslogs aufblasen.
 
 ## Letzte Pflege
 
-2026-12-05: `origin/develop` (`40aa64d`) in `feature/cinematic-one-page-experience` integriert, fünf Konflikte inhaltlich kombiniert und Engineering-Editorial-Design auf Story/Controls/Sprachen/Ehrenamt angewandt. Landkarte um Generator, fünf Welten/22 Phasen, Pause/Stillbild-Invalidierung, mobile Sticky-/Anker-Parität, schematische Sensorwerte und neue Tests ergänzt. Vorbestehende lokale Änderung an `public/404.html` weiterhin bytegenau erhalten und nicht Teil des Merge-Commits. Prüfprotokoll: `docs/CINEMATIC-REDESIGN.md`.
+2026-12-05: Develop-first-Ablauf ausdrücklich festgelegt und in `AGENTS.md`/README verankert: neue Feature-/Fix-/Docs-Branches aus `origin/develop`, Integrations-PR nach `develop`, anschließender Release-PR nach `main`. Aktueller Cinematic-Code: Merge `8479a80` mit `develop`-Basis `40aa64d`; fünf Kapitel/22 Phasen, Design-/Render-/Fallback-Verträge und Prüfprotokoll in `docs/CINEMATIC-REDESIGN.md` bleiben unverändert. Nur Workflow-Dokumentation aktualisiert; vorbestehende lokale Änderung an `public/404.html` weiterhin erhalten und nicht mitcommitten.

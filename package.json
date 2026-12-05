@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/build-sensor-figure.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "preview:subpath": "node scripts/serve-subpath.mjs"
   },

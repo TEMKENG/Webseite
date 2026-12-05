@@ -1,0 +1,50 @@
+/* Hallmark · v2.0.0 · redesign: full · theme: brand · genre: modern-minimal · shape: portfolio · hero: stage · signature: sensor rig · posture: restrained · nav: capped inline · footer: signature row */
+/* MA35: shared foundation for the portfolio and brand reference. */
+:root {
+  color-scheme: dark;
+  --bg: #0c1119;
+  --surface: #111923;
+  --surface-raised: #18222f;
+  --surface-hover: #202e40;
+  --text: #c0c9d5;
+  --frost: #f0f3f7;
+  --muted: #9aa8ba;
+  --line: #2b3747;
+  --blue: #2f6bff;
+  --blue-action: #2a60eb;
+  --blue-hover: #2458d8;
+  --ice: #93b4ff;
+  --focus: #a7c3ff;
+  --on-accent: #ffffff;
+  --font-display: 'Space Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius: 8px;
+  --radius-control: 4px;
+  --max: 1248px;
+  --gutter: clamp(var(--space-6), 4vw, var(--space-12));
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: 1.25rem;
+  --text-title: clamp(2rem, 3.5vw, 3rem);
+  --duration-fast: 140ms;
+  --duration: 220ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --hairline-plate: var(--surface);
+  --hairline-edge: #8d9cb0;
+  --hairline-mid: #64758c;
+  --hairline-lo: #35455b;
+  --hairline-hi: var(--ice);
+}

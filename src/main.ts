@@ -1,6 +1,7 @@
+import './style.css';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
-import './style.css';
+import { mountSensors } from './visuals';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -31,7 +32,20 @@ const setMenu = (open: boolean) => {
 };
 toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 links?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+document.addEventListener('pointerdown', (event) => {
+  if (event.target instanceof Node && !links?.contains(event.target) && !toggle?.contains(event.target)) setMenu(false);
+});
+links?.addEventListener('focusout', () => {
+  requestAnimationFrame(() => { if (!links.contains(document.activeElement) && document.activeElement !== toggle) setMenu(false); });
+});
+window.matchMedia('(min-width: 861px)').addEventListener('change', () => setMenu(false));
+mountSensors().catch(() => { /* Keep the static sensor drawing if the enhancement cannot load. */ });
 
 // ---------- 3D-Szene (lazy geladen, damit Text sofort sichtbar ist) ----------
 type Api = import('./scene').SceneApi;
@@ -47,14 +61,20 @@ const hasWebGL = (() => {
   }
 })();
 
-if (canvas && hasWebGL) {
-  import('./scene').then(({ createScene }) => {
+const sensor = document.querySelector<HTMLElement>('.sensor');
+const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.sensor__views button'));
+const pauseButton = document.querySelector<HTMLButtonElement>('.sensor__pause');
+let sceneLoading: Promise<void> | null = null;
+let paused = false;
+let sceneInView = true;
+const syncScene = () => sceneApi?.setPaused(paused || sensor?.dataset.view !== 'scene' || !sceneInView);
+const loadScene = () => {
+  if (!canvas || !hasWebGL || sceneLoading) return sceneLoading;
+  sceneLoading = import('./scene').then(({ createScene }) => {
     sceneApi = createScene(canvas, { reducedMotion, mobile });
-    if (!sceneApi) {
-      root.classList.add('no-webgl');
-      return;
-    }
+    if (!sceneApi) throw new Error('WebGL renderer unavailable');
     sceneApi.setProgress(scrollProgress());
+    syncScene();
     const angle = document.querySelector('[data-hud="angle"]');
     const points = document.querySelector('[data-hud="points"]');
     const speed = document.querySelector('[data-hud="speed"]');
@@ -63,10 +83,40 @@ if (canvas && hasWebGL) {
       if (points) points.textContent = h.points.toLocaleString('de-DE');
       if (speed) speed.textContent = String(h.speed);
     });
+  }).catch(() => {
+    root.classList.add('no-webgl');
+    setView('sensors');
+    const button = viewButtons.find((b) => b.dataset.view === 'scene');
+    if (button) { button.disabled = true; button.textContent = '3D nicht verfügbar'; }
   });
-} else {
-  root.classList.add('no-webgl');
+  return sceneLoading;
+};
+function setView(view: string) {
+  if (sensor) sensor.dataset.view = view;
+  viewButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+  if (pauseButton) pauseButton.hidden = view !== 'scene' || reducedMotion;
+  const stage = document.getElementById('sensor-stage');
+  if (stage) stage.tabIndex = view === 'scene' ? -1 : 0;
+  const read = document.getElementById('sensor-read');
+  if (read) read.hidden = view === 'scene';
+  const help = document.getElementById('sensor-help');
+  if (help) help.textContent = view === 'scene' ? 'Illustrative Simulation, keine Messdaten' : 'Maus, Touch oder Pfeiltasten';
+  if (view === 'scene') void loadScene();
+  syncScene();
 }
+viewButtons.forEach((button) => button.addEventListener('click', () => setView(button.dataset.view ?? 'sensors')));
+pauseButton?.addEventListener('click', () => {
+  paused = !paused;
+  pauseButton.setAttribute('aria-pressed', String(paused));
+  pauseButton.textContent = paused ? 'Fortsetzen' : 'Pause';
+  syncScene();
+});
+if (!hasWebGL) {
+  root.classList.add('no-webgl');
+  const button = viewButtons.find((b) => b.dataset.view === 'scene');
+  if (button) { button.disabled = true; button.textContent = '3D nicht verfügbar'; }
+}
+if (sensor) new IntersectionObserver(([entry]) => { sceneInView = entry.isIntersecting; syncScene(); }).observe(sensor);
 
 // ---------- Scroll-Fortschritt: Kamera + Navigationsleiste ----------
 // Kamera-Stationen sind an die Abschnitte gekoppelt: Hero = 0, Kontakt = 1.
@@ -95,36 +145,42 @@ const onScroll = () => {
   if (bar) bar.style.transform = `scaleX(${docP})`;
   const idx = Math.round(p * (sections.length - 1));
   const activeId = sectionIds[idx];
-  navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${activeId}`));
+  navLinks.forEach((a) => {
+    const active = a.getAttribute('href') === `#${activeId}`;
+    a.classList.toggle('is-active', active);
+    if (active) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
 };
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 onScroll();
 
-// ---------- Maus-Parallaxe & Licht auf Karten ----------
-if (!mobile) {
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      sceneApi?.setPointer((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1));
-    },
-    { passive: true },
-  );
-  document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
+// A deep link must land at the same place after self-hosted fonts finish loading.
+const initialHash = location.hash;
+if (initialHash) {
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise<void>((resolve) => window.addEventListener('load', () => resolve(), { once: true }));
+  Promise.all([loaded, document.fonts.ready]).then(() => {
+    if (location.hash !== initialHash) return;
+    try {
+      document.getElementById(decodeURIComponent(initialHash.slice(1)))?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    } catch { /* An invalid URL fragment must not stop page enhancements. */ }
+    onScroll();
   });
+}
+
+// ---------- Pointer bleibt an die echte 3D-Szene gebunden ----------
+if (!mobile && !reducedMotion) {
+  canvas?.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    sceneApi?.setPointer((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1));
+  }, { passive: true });
+  canvas?.addEventListener('pointerleave', () => sceneApi?.setPointer(0, 0));
 }
 
 // ---------- Animationen ----------
 if (!reducedMotion) {
-  gsap.from('.hero__logo, .eyebrow', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.1 });
-  gsap.from('.hero__title .line', { yPercent: 110, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.25 });
-  gsap.from('.hero__lead, .hero__actions', { y: 20, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.1, delay: 0.6 });
-  gsap.from('.hud > div', { x: 20, opacity: 0, duration: 0.8, stagger: 0.08, delay: 1 });
+  gsap.from('.hero__copy', { y: 8, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all' });
 
   // Einblenden per IntersectionObserver: robust auch bei Ankersprüngen und späten Layoutänderungen
   let queue: HTMLElement[] = [];
@@ -150,13 +206,6 @@ if (!reducedMotion) {
   );
   document.querySelectorAll('.reveal').forEach((el) => revealIo.observe(el));
 
-  // Hero-Text gleitet beim Weiterscrollen weg
-  gsap.to('.hero__inner', {
-    yPercent: -18,
-    opacity: 0.15,
-    ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-  });
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh());
 

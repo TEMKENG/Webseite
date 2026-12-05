@@ -116,3 +116,25 @@ Die Kompetenz-Welten mit Tabs und Schritt-Buttons sind durch eine scrollgesteuer
 | Alle 22 Phasen in 5 Kapiteln, inkl. Kapitelübergängen | Keine Konsolen- oder Seitenfehler |
 | Smartphone | Kein horizontaler Überlauf (390 px), Bühne oben, Text darunter |
 | `prefers-reduced-motion` | Endzustand jeder Phase sofort, keine Übergänge |
+
+## 8. Übernommene UI-Revision (2026-12-05)
+
+Der ursprüngliche Bericht oben dokumentiert den Ausgangsstand. Seit der UI-Revision ist die Sensorzeichnung die Standardansicht; die bisherige Three.js-Szene ist als lazy geladene **3D-Probefahrt** auf derselben Seite verfügbar. Keine Route, kein Backend und kein externer Laufzeitdienst wurden hinzugefügt.
+
+- `public/design-tokens.css`: gemeinsame Grundlage für Hauptseite und Markenübersicht.
+- `src/visuals.ts`: lokale Hairline-Einbindung, Tastaturbrücke und Lifecycle. Der unveränderte Kernel liegt in `public/visuals/` (MIT); die eigene Figur in `src/visuals/sensors.js`.
+- `SceneApi` behält `setProgress`, `setPointer`, `onHud`, `dispose` und ergänzt `setPaused`. Canvas-Größe folgt seiner eigenen Fläche statt dem Fenster. Reduced Motion rendert einzelne Standbilder, auch nach Größenänderungen.
+- Der Build setzt mit `scripts/build-sensor-figure.mjs` das eigenständige Hairline-HTML zusammen, prüft TypeScript und führt anschließend Vite aus.
+- E-Mail-Aufbau, Kennzahlen, Abschnittsanker, GitHub-Pages-Base-Pfad und 404-Erkennung sind erhalten. `public/404.html` wurde bei dieser Revision wegen einer bereits vorhandenen lokalen Änderung nicht bearbeitet.
+- Prüfungen und visuelle Belege stehen in [UI-REDESIGN.md](UI-REDESIGN.md).
+
+## 9. Aktuelle Cinematic-/Editorial-Integration (2026-12-05)
+
+`origin/develop` (`40aa64d`) ist in `feature/cinematic-one-page-experience` integriert. Die Abschnitte 6–8 beschreiben historische Zwischenstände; die aktuelle Dateilandkarte steht in `../agent.md`.
+
+- Hero und Story verwenden denselben zentralen Token-Satz. Hero: Hairline-Sensorfigur plus optionale alte Probefahrt. Story: eigene sticky Visualgruppe neben der Textspur, auf Mobil über dem Text. Keine abgedunkelte Vollbildbühne hinter Inhalt.
+- `src/story/chapters.ts` bleibt alleinige Quelle für die fünf Kapitel/22 Phasen; `scripts/gen-story.mjs` läuft vor Hairline-Assemblierung/Typecheck/Vite und validiert die Marker. Node >=22.18 ist in Paket/Lockfile dokumentiert.
+- `Stage` ergänzt `setPaused`/`requestRender`; `WorldCtx.reducedMotion` ist dynamisch und `invalidate` zeichnet statische Controls neu. Pausierte/Reduced-Motion-Welten haben keine Dauer-Render-Schleife. Neue Phasen, Größenänderungen und NLP-Eingaben liefern trotzdem ein korrektes Standbild.
+- Controller: natives Vorwärts-/Rückwärtsscrollen, Lazy-Imports mit Race-Token, native Kapitelanker, `aria-current`, Pause/Replay, Tastatur-Orbit und statischer Fehler-/Kontextverlust-Fallback. Mobiler Sticky-Abstand entspricht dem 96px-Anker-Offset; dadurch verschiebt Fokus auf Bühne/Controls nicht die ausgewählte Phase.
+- Alle Fakten/Phasen bleiben erhalten. Schmalere Schrift-/Control-/Metadatenlayouts ersetzen Karten, Glows und Badges. Nebentätigkeit Kameni bleibt getrennt vom Ehrenamt; Sprachen haben einen eigenen Abschnitt. `#erfahrung`/`#engagement` bleiben Legacy-Aliase.
+- Neue Regression: `scripts/check-story.py` (144 Checks), Basisregression erkennt beide Seitenvarianten. Aktuelle Ergebnisse und Bilder: `CINEMATIC-REDESIGN.md` / `cinematic-review/`; ältere Belege werden nicht überschrieben.

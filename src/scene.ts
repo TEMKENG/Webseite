@@ -283,20 +283,20 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   let offset = 0;
   let raf = 0;
   let running = false;
+  let paused = false;
   const camPos = new THREE.Vector3();
   const camTgt = new THREE.Vector3();
   const motion = opts.reducedMotion ? 0 : 1;
 
   const resize = () => {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = Math.max(1, canvas.clientWidth);
+    const h = Math.max(1, canvas.clientHeight);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w < h ? 68 : 55;
     camera.updateProjectionMatrix();
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let hudTimer = 0;
   const frame = () => {
@@ -337,13 +337,6 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     camera.position.copy(camPos);
     camera.lookAt(camTgt);
 
-    // Auf breiten Bildschirmen steht das Fahrzeug im Hero rechts neben dem Text
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const shift = w / h > 1.15 ? THREE.MathUtils.smoothstep(1 - t * 7, 0, 1) * 0.24 : 0;
-    if (shift > 0.001) camera.setViewOffset(w, h, -w * shift, 0, w, h);
-    else if (camera.view?.enabled) camera.clearViewOffset();
-
     renderer.render(scene, camera);
 
     hudTimer += dt;
@@ -351,11 +344,12 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
       hudTimer = 0;
       hudCb({ angle: Math.round(THREE.MathUtils.radToDeg(sweep) + 360) % 360, points: total, speed: Math.round(speed * 3.6 * 3.2) });
     }
-    if (running) raf = requestAnimationFrame(frame);
+    if (running && !opts.reducedMotion) raf = requestAnimationFrame(frame);
+    else running = false;
   };
 
   const start = () => {
-    if (running) return;
+    if (running || paused || document.hidden) return;
     running = true;
     clock.getDelta();
     raf = requestAnimationFrame(frame);
@@ -364,7 +358,8 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     running = false;
     cancelAnimationFrame(raf);
   };
-  let paused = false;
+  const onResize = () => { resize(); if (opts.reducedMotion) start(); };
+  window.addEventListener('resize', onResize);
   const onVisibility = () => (document.hidden || paused ? stop() : start());
   document.addEventListener('visibilitychange', onVisibility);
   start();
@@ -372,28 +367,25 @@ export function createScene(canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   return {
     setProgress(p) {
       progress = p;
+      if (opts.reducedMotion) start();
     },
     setPointer(x, y) {
       if (!opts.reducedMotion) pointer.set(x, y);
     },
     onHud(cb) {
       hudCb = cb;
+      cb({ angle: 0, points: total, speed: opts.reducedMotion ? 0 : Math.round((14 - smoothProgress * 6) * 3.6 * 3.2) });
     },
-    setPaused(p) {
-      paused = p;
-      if (p && running) {
-        // Endzustand einmal zeichnen, damit kein halb ausgeblendetes Auto stehen bleibt
-        smoothProgress = progress;
-        stop();
-        frame();
-        return;
-      }
-      onVisibility();
+    setPaused(value) {
+      paused = value;
+      if (paused) stop(); else start();
     },
     dispose() {
       stop();
       carModel.dispose();
-      window.removeEventListener('resize', resize);
+      terrainGeo.dispose(); terrainMat.dispose(); starGeo.dispose(); starMat.dispose();
+      radar.geometry.dispose(); radarMat.dispose(); ultra.geometry.dispose(); usMat.dispose();
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
       renderer.dispose();
     },

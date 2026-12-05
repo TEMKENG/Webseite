@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/gen-story.mjs && node scripts/build-sensor-figure.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "preview:subpath": "node scripts/serve-subpath.mjs"
   },
@@ -19,5 +19,8 @@
     "@types/three": "^0.187.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

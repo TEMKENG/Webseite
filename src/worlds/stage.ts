@@ -31,7 +31,9 @@ export interface WorldCtx {
   renderer: THREE.WebGLRenderer;
   dpr: number;
   mobile: boolean;
-  reducedMotion: boolean;
+  readonly reducedMotion: boolean;
+  /** Paint one frame after a control changes a paused/still world. */
+  invalidate(): void;
   orbit: Orbit;
   /** Bereich im Text für optionale Bedienelemente der Welt. */
   ui: HTMLElement;
@@ -59,6 +61,8 @@ export interface Stage {
   /** Zeigt eine neue Welt; mit animated = true als kinoreifer Übergang. */
   show(factory: WorldFactory, o: { accent: string; ui: HTMLElement; animated: boolean }): World;
   setActive(active: boolean): void;
+  setPaused(paused: boolean): void;
+  requestRender(): void;
   /** Ambiente-Farbe ohne Weltwechsel ändern. */
   setAccent(accent: string): void;
   dispose(): void;
@@ -177,6 +181,14 @@ export function createStage(
   const accentTo = new THREE.Color(0x7cc4ff);
 
   // ---------- Kamera-Orbit ----------
+  let paused = false;
+  let disposed = false;
+  let stillFrame = 0;
+  const motionStopped = () => opts.reducedMotion || paused;
+  const invalidate = () => {
+    if (disposed || running || stillFrame) return;
+    stillFrame = requestAnimationFrame(() => { stillFrame = 0; if (!disposed) tick(0); });
+  };
   const sph = { theta: 30, phi: 62, radius: 9 };
   const lim = { theta: [-180, 180] as [number, number], phi: [20, 85] as [number, number] };
   const vel = { theta: 0, phi: 0 };
@@ -199,7 +211,7 @@ export function createStage(
         radius: v.radius ?? sph.radius,
         t: v.target ? new THREE.Vector3(v.target.x, v.target.y, v.target.z) : target.clone(),
       };
-      if (duration <= 0 || opts.reducedMotion) {
+      if (duration <= 0 || motionStopped()) {
         Object.assign(sph, { theta: to.theta, phi: to.phi, radius: to.radius });
         target.copy(to.t);
         tween = null;
@@ -214,7 +226,7 @@ export function createStage(
       clampSph();
     },
     idle(deg) {
-      idleSpeed = opts.reducedMotion ? 0 : deg;
+      idleSpeed = deg;
     },
   };
   const applyCamera = () => {
@@ -258,6 +270,7 @@ export function createStage(
         clampSph();
         tween = null;
         lastInput = performance.now();
+        invalidate();
         canvas.classList.add('is-dragging');
       }
       drag.x = e.clientX;
@@ -272,6 +285,7 @@ export function createStage(
     if (isTap && !trans) {
       setNdc(e);
       world?.tap?.();
+      invalidate();
     }
   };
   const onCancel = () => {
@@ -282,6 +296,16 @@ export function createStage(
     ndc.set(-9, -9);
     hoverPending = true;
   };
+  const onKey = (event: KeyboardEvent) => {
+    const directions: Record<string, [number, number]> = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] };
+    const direction = directions[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    sph.theta += direction[0]; sph.phi += direction[1];
+    vel.theta = vel.phi = 0; tween = null; lastInput = performance.now();
+    clampSph(); invalidate();
+  };
+  canvas.addEventListener('keydown', onKey);
   canvas.addEventListener('pointerdown', onDown);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerup', onUp);
@@ -349,7 +373,7 @@ export function createStage(
     camera.aspect = ambCam.aspect = w / h;
     camera.fov = w < h ? 55 : 40;
     // Volle Bildschirmhöhe: etwas Abstand, damit Szenen nicht anschneiden
-    camera.zoom = w >= 900 ? 0.74 : w < h ? 0.9 : 0.85;
+    camera.zoom = opts.mobile ? 0.82 : 0.74;
     camera.updateProjectionMatrix();
     applyView(camera);
     ambCam.updateProjectionMatrix();
@@ -382,7 +406,8 @@ export function createStage(
     renderer,
     dpr,
     mobile: opts.mobile,
-    reducedMotion: opts.reducedMotion,
+    get reducedMotion() { return motionStopped(); },
+    invalidate,
     orbit,
     ui,
     label(text, pos, cls = '') {
@@ -410,7 +435,7 @@ export function createStage(
       raycaster.setFromCamera(ndc, camera);
       return raycaster.intersectObjects(objects, recursive)[0] ?? null;
     },
-    dur: (s) => (opts.reducedMotion ? 0 : s),
+    dur: (s) => (motionStopped() ? 0 : s),
   });
 
   const disposeScene = (s: THREE.Scene) => {
@@ -489,7 +514,7 @@ export function createStage(
       sph.radius = THREE.MathUtils.lerp(tween.from.radius, tween.to.radius, e);
       target.lerpVectors(tween.from.t, tween.to.t, e);
       if (k >= 1) tween = null;
-    } else if (!drag) {
+    } else if (!drag && !motionStopped()) {
       vel.theta *= 0.9;
       vel.phi *= 0.9;
       sph.theta += vel.theta * 0.25;
@@ -502,7 +527,7 @@ export function createStage(
     }
     applyCamera();
     // Ambiente: Farbe gleitet zum Kapitelton, Sog beim Übergang
-    const motion = opts.reducedMotion ? 0 : 1;
+    const motion = motionStopped() ? 0 : 1;
     ambMat.uniforms.uTime.value = elapsed * motion;
     ambMat.uniforms.uColor.value.lerp(accentTo, Math.min(1, dt * 1.5));
     const warpTarget = trans ? Math.sin(Math.min(1, trans.t / trans.dur) * Math.PI) : 0;
@@ -522,7 +547,7 @@ export function createStage(
     draw();
   };
   const sync = () => {
-    const should = active && !document.hidden;
+    const should = active && !document.hidden && !motionStopped();
     if (should && !running) {
       running = true;
       clock.getDelta();
@@ -531,6 +556,7 @@ export function createStage(
       running = false;
       cancelAnimationFrame(raf);
     }
+    if (active && !document.hidden && motionStopped()) invalidate();
   };
   document.addEventListener('visibilitychange', sync);
   resize();
@@ -541,7 +567,7 @@ export function createStage(
       quadMat.uniforms.uAccent.value.set(o.accent);
       // Laufenden Übergang sofort abschließen (schnelles Scrollen)
       finishOld();
-      const animated = o.animated && !opts.reducedMotion && !!world;
+      const animated = o.animated && !motionStopped() && !!world;
       if (world && animated) {
         const cam = camera.clone();
         const camFrom = camera.position.clone();
@@ -583,10 +609,19 @@ export function createStage(
       active = a;
       sync();
     },
+    setPaused(value) {
+      paused = value;
+      if (paused) { finishOld(); world?.replay?.(); }
+      sync();
+      invalidate();
+    },
+    requestRender: invalidate,
     setAccent(accent) {
       accentTo.set(accent);
     },
     dispose() {
+      disposed = true;
+      cancelAnimationFrame(stillFrame);
       active = false;
       sync();
       finishOld();
@@ -595,10 +630,12 @@ export function createStage(
       ambGeo.dispose();
       ambMat.dispose();
       quadMat.dispose();
+      quad.geometry.dispose();
       rtA.dispose();
       rtB.dispose();
       ro.disconnect();
       document.removeEventListener('visibilitychange', sync);
+      canvas.removeEventListener('keydown', onKey);
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerup', onUp);

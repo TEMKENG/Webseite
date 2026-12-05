@@ -1,15 +1,16 @@
 # MA35 · Thibaut Temkeng
 
-![Stationen-Story: VAIVA, Ultraschallsensorik](docs/screenshots/vaiva-2.jpg)
-
-Persönliche Portfolio-Webseite mit echter 3D-Szene ("Virtuelle Probefahrt": LiDAR-Punktwolke, Radar-Fächer, Ultraschallwellen). Sie ist komplett statisch und läuft kostenlos auf **GitHub Pages**.
+Persönliche Portfolio-Webseite mit interaktiver isometrischer Sensorzeichnung und umschaltbarer 3D-Szene ("Virtuelle Probefahrt": LiDAR-Punktwolke, Radar-Fächer, Ultraschallwellen). Sie ist komplett statisch und läuft kostenlos auf **GitHub Pages**.
 
 - Stack: Vite, TypeScript, Three.js (eigene GLSL-Shader), GSAP, selbst gehostete Schriften (OFL)
 - Kein Server, keine Datenbank, keine API-Schlüssel, keine kostenpflichtigen Dienste
 - Architektur- und Kostenbericht: [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md)
+- Einstieg für Coding-Agenten: [agent.md](agent.md) (Landkarte und Pflegepflicht; automatisch auffindbare Regeln in [AGENTS.md](AGENTS.md))
 - Logo-Dateien: `public/brand/` (Bildmarke, Wortmarke für dunklen und hellen Hintergrund, Übersicht unter `/brand/`)
 
 ## Lokal starten
+
+Voraussetzung: Node.js **>=22.18** (Story-Generator nutzt natives TypeScript-Stripping).
 
 ```bash
 npm install
@@ -22,20 +23,20 @@ npm run preview:subpath   # Simuliert GitHub Pages unter http://localhost:4321/W
 
 Voraussetzung: kostenloses GitHub-Konto. Mit GitHub Free funktioniert Pages nur für **öffentliche** Repositories.
 
-1. Auf GitHub ein neues **öffentliches** Repository anlegen, z. B. `Webseite`.
+1. Auf GitHub ein neues **öffentliches** Repository anlegen, z. B. `ma35-website`.
    - Soll die Seite direkt unter `https://<benutzername>.github.io/` erscheinen, das Repository `<benutzername>.github.io` nennen.
-2. Projekt hochladen (im Projektordner):
+2. Projekt hochladen (im Ordner `ma35-website`):
    ```bash
    git init
    git add .
    git commit -m "MA35 Webseite"
    git branch -M main
-   git remote add origin https://github.com/<benutzername>/Webseite.git
+   git remote add origin https://github.com/<benutzername>/ma35-website.git
    git push -u origin main
    ```
 3. Auf GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions** wählen.
 4. Der Workflow `.github/workflows/deploy.yml` startet bei jedem Push auf `main` automatisch (Reiter **Actions**). Nach ca. 1 Minute ist die Seite online unter
-   `https://<benutzername>.github.io/Webseite/`.
+   `https://<benutzername>.github.io/ma35-website/`.
 
 Es muss nichts am Base-Pfad angepasst werden: Der Build nutzt relative Pfade (`base: './'`) und funktioniert dadurch unter `/`, unter `/<repo>/` und unter einer Custom Domain.
 
@@ -45,33 +46,58 @@ Unter **Settings → Pages → Custom domain** die Domain eintragen und beim Dom
 
 ## Inhalte ändern
 
-Alle Texte stehen direkt in `index.html`, damit sie auch ohne JavaScript lesbar sind und von Suchmaschinen gefunden werden. Quelle ist `lebenslauf.yml`.
+Alle Inhalte sind im erzeugten `index.html` auch ohne JavaScript lesbar. Die Story-Kapitel und ihre 22 Phasen werden ausschließlich in `src/story/chapters.ts` gepflegt; `npm run build` führt `scripts/gen-story.mjs` automatisch aus. Übrige Portfolio-Texte stehen direkt in `index.html`. Das als fachliche Grundlage erwähnte `lebenslauf.yml` wird nicht im öffentlichen Repository mitgeliefert.
 
 Bewusst **nicht** veröffentlicht, weil Repository und Seite öffentlich sind: Telefonnummer, Anschrift, Geburtsdatum und Geburtsort. Die E-Mail-Adresse wird erst im Browser zusammengesetzt.
 
 ## Barrierefreiheit und Fallbacks
 
-- `prefers-reduced-motion`: Die Szene bleibt stehen, es gibt keine Einblend-Animationen.
-- Ohne WebGL2 erscheint ein statischer Farbverlauf. Alle Inhalte bleiben erhalten.
+- `prefers-reduced-motion`: Keine Dauer-Render-Schleife oder Einblend-Animationen. Hero und Story zeigen Standbilder, die bei Phase, Resize oder manueller Eingabe neu gezeichnet werden.
+- Ohne WebGL2 bleibt die interaktive SVG-Sensoransicht nutzbar; nur die 3D-Auswahl wird deaktiviert. Ohne JavaScript erscheint die statische SVG-Version.
 - Ohne JavaScript sind alle Texte sichtbar (`<noscript>`).
-- Die Animation pausiert, wenn der Tab im Hintergrund ist. Pixel-Ratio und Punktanzahl werden auf Smartphones reduziert.
+- Die 3D-Animation hat eine Pause-Taste und pausiert außerdem bei unsichtbarem Tab, außerhalb des Viewports und in der Sensoransicht. Pixel-Ratio und Punktanzahl werden auf Smartphones reduziert.
 
 ## Lizenzen der Abhängigkeiten
 
 | Paket | Lizenz |
 |---|---|
 | three | MIT |
+| Hairline-Kernel / Bench (vendored) | MIT |
 | gsap | GSAP Standard "no charge" License (kostenlos, auch kommerziell) |
 | vite, typescript | MIT, Apache-2.0 |
 | @fontsource-variable/inter, space-grotesk | SIL Open Font License 1.1 |
+
+## Designsystem und UI-Prüfung
+
+Aktuelle Cinematic-Integration: [docs/CINEMATIC-REDESIGN.md](docs/CINEMATIC-REDESIGN.md).
+
+- Zentrale Tokens: `public/design-tokens.css` (Farben, selbst gehostete Schriftfamilien, 4px-Abstände, Fokus, Motion). Die Hauptseite und `/brand/` teilen diese Grundlage.
+- Sensorfigur bearbeiten: `src/visuals/sensors.js`. `npm run build` setzt daraus auch die eigenständig öffnende Datei `public/visuals/hairline-sensors.html` zusammen. Hairline-Kernel und Bench bleiben unveränderte MIT-Upstream-Dateien; Lizenz unter `public/visuals/HAIRLINE-LICENSE`.
+- Die Three.js-Szene wird erst bei Auswahl von **3D-Probefahrt** geladen. Die vorhandenen Kamera-, Pointer- und HUD-Schnittstellen bleiben erhalten.
+- Analyse, Designentscheidungen, Redline-Pässe und Vorher-/Nachher-Bilder: [docs/UI-REDESIGN.md](docs/UI-REDESIGN.md).
+
+Browser-Regressionen gegen einen laufenden Produktions-Preview:
+
+```bash
+npm run build
+npm run preview -- --port 4174
+# In einem zweiten Terminal (uv und Chromium erforderlich):
+uv run --with playwright python -m playwright install chromium
+uv run --with playwright python scripts/check-ui.py --url http://localhost:4174/
+uv run --with playwright python scripts/check-story.py --url http://localhost:4174/
+# Optional: Screenshots außerhalb des Repositories ablegen
+uv run --with playwright python scripts/check-ui.py --url http://localhost:4174/ --screenshots /tmp/ma35-review
+```
+
+Für die GitHub-Pages-Simulation denselben Test mit `--url http://localhost:4321/Webseite/` ausführen.
 
 ## Aufbau der Seite (Cinematic One-Page)
 
 - **Stationen-Story** (`#story`): Links stehen die Kapiteltexte, rechts läuft eine 3D-Bühne mit. Die Textphase, die die Lesezeile kreuzt, steuert die Animationsphase, vorwärts wie rückwärts. Es sind keine Klicks nötig. Zwischen den Kapiteln löst sich die Szene per Shader-Dissolve auf und die nächste baut sich auf.
 - **Kapitel:** 01 Studium (Bildverarbeitung) · 02 e:fs TechHub (LiDAR) · 03 VAIVA (Unfallszenario → Rekonstruktion → Ultraschall → HiL) · 04 Kameni Immo (Nebenberuf, Automatisierung) · 05 Textklassifikation (Demo).
-- **Inhalte ändern:** `src/story/chapters.ts` bearbeiten, dann `node scripts/gen-story.mjs` ausführen. Das Skript schreibt den Text auch als statisches HTML in `index.html`, damit er ohne JavaScript lesbar und für Suchmaschinen sichtbar ist.
-- **Optionale Bedienung:** Kapitel-Leiste rechts zum Springen, „Phase erneut abspielen“ und Ziehen zum Drehen der Szene.
-- Screenshots: `docs/screenshots/`.
+- **Inhalte ändern:** `src/story/chapters.ts` bearbeiten; `npm run build` regeneriert Story und Kapitel-Leiste automatisch (einzeln: `node scripts/gen-story.mjs`). Das Skript schreibt den Text auch als statisches HTML in `index.html`, damit er ohne JavaScript lesbar und für Suchmaschinen sichtbar ist.
+- **Optionale Bedienung:** Kapitel-Leiste unter der Bühne, „Phase wiederholen“, „Bewegung pausieren“ sowie Maus/Touch/Pfeiltasten zum Drehen. Text und 3D haben getrennte, lesbare Spuren; normale Scrollbewegung bleibt erhalten.
+- Aktuelle Vergleichsbilder: `docs/cinematic-review/`; ältere Cinematic-Bilder bleiben unter `docs/screenshots/`.
 
 ## Umbenennung in „Webseite“
 

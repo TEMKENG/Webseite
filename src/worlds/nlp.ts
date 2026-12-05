@@ -431,6 +431,7 @@ export const createNlp: WorldFactory = (ctx) => {
       else l.visible = s === 2;
     });
     if (ctx.reducedMotion) tl.progress(1);
+    ctx.invalidate();
   };
 
   let fontsReady = false;

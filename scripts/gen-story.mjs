@@ -1,7 +1,7 @@
 // Erzeugt das statische HTML der Story-Kapitel aus src/story/chapters.ts.
 // Aufruf: node scripts/gen-story.mjs  (ersetzt den Block zwischen STORY_START und STORY_END in index.html)
 import { readFile, writeFile } from 'node:fs/promises';
-// Node >= 23 entfernt TypeScript-Typen selbst
+// Node >= 22.18 entfernt die Typen des deklarativen TypeScript-Moduls selbst.
 const { CHAPTERS } = await import('../src/story/chapters.ts');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -17,19 +17,19 @@ const chapter = (c) => {
       const tech = p.tech?.length ? `\n  <ul class="tech" aria-label="Technologien">${p.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
       return `<li class="phase" data-phase="${i}">
   <p class="phase__label"><span class="phase__count">${String(i + 1).padStart(2, '0')}/${String(c.phases.length).padStart(2, '0')}</span> ${esc(p.label)} <span class="badge badge--${cls}">${txt}</span></p>
-  <h3>${esc(p.title)}</h3>
+  <h4>${esc(p.title)}</h4>
   <p>${esc(p.text)}</p>${bullets}${tech}
 </li>`;
     })
     .join('\n');
-  const extra = c.extra ? `\n<div class="chapter__extra"><h3>${esc(c.extra.title)}</h3><ul class="bullets">${c.extra.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  const extra = c.extra ? `\n<div class="chapter__extra"><h4>${esc(c.extra.title)}</h4><ul class="bullets">${c.extra.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
   const links = c.links?.length ? `\n<p class="chapter__links">${c.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</p>` : '';
   const note = c.note ? `\n  <p class="chapter__note">${esc(c.note)}</p>` : '';
   const meta = [c.time, c.place].filter(Boolean).map(esc).join(' · ');
   return `<article id="kapitel-${c.id}" class="chapter" data-chapter="${c.id}" data-world="${c.world}" style="--accent: ${c.accent}">
 <header class="chapter__head">
+  <h3>${esc(c.title)}</h3>
   <p class="chapter__kicker"><span class="chapter__no">${c.no}</span>${esc(c.kicker)}</p>
-  <h2>${esc(c.title)}</h2>
   ${org ? `<p class="chapter__org">${org}</p>` : ''}
   <p class="chapter__role">${esc(c.role)}</p>
   ${meta ? `<p class="chapter__meta">${meta}</p>` : ''}
@@ -42,12 +42,16 @@ ${phases}
 </article>`;
 };
 
+const RAIL_LABELS = { studium: 'Studium', efs: 'LiDAR', vaiva: 'Sensorik', kameni: 'Workflows', nlp: 'NLP' };
 const rail = CHAPTERS.map(
-  (c) => `<li><a href="#kapitel-${c.id}" data-chapter="${c.id}" style="--accent: ${c.accent}"><span class="rail__no">${c.no}</span><span class="rail__name">${esc(c.org[0]?.name ?? c.title)}</span><i></i></a></li>`,
+  (c) => `<li><a href="#kapitel-${c.id}" title="${esc(c.org[0]?.name ?? c.title)}" data-chapter="${c.id}" style="--accent: ${c.accent}"><span class="rail__no">${c.no}</span> <span class="rail__name">${esc(RAIL_LABELS[c.id])}</span><i></i></a></li>`,
 ).join('\n');
 
 const file = new URL('../index.html', import.meta.url);
 const page = await readFile(file, 'utf8');
+for (const marker of ['STORY_START', 'STORY_END', 'RAIL_START', 'RAIL_END']) {
+  if (!page.includes(`<!-- ${marker} -->`)) throw new Error(`Missing story marker: ${marker}`);
+}
 const eol = page.includes('\r\n') ? '\r\n' : '\n';
 const fix = (s) => s.replace(/\n/g, eol);
 let out = page.replace(/(<!-- STORY_START -->)[\s\S]*?(\r?\n[ \t]*<!-- STORY_END -->)/, (_m, a, b) => `${a}${eol}${fix(ind(10, CHAPTERS.map(chapter).join('\n')))}${b}`);

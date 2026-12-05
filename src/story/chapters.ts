@@ -46,9 +46,9 @@ export const CHAPTERS: Chapter[] = [
       { name: 'Technische Hochschule Augsburg', href: 'https://www.tha.de/' },
     ],
     role: 'B.Sc. Informatik (Nebenfach Mathematik) · M.Sc. Informatik (Vertiefung Data Science)',
-    time: '10/2016 – 09/2022',
+    time: '10/2016 bis 09/2022',
     place: 'Augsburg',
-    accent: '#8b9bff',
+    accent: 'var(--story-vision)',
     intro:
       'Abschlussarbeiten und Studienprojekte rund um Bildverarbeitung und neuronale Netze: Bilddaten aufbereiten, Architekturen bewerten, mit weniger Trainingsdaten auskommen und Netze für den Einsatz verkleinern.',
     phases: [
@@ -107,9 +107,9 @@ export const CHAPTERS: Chapter[] = [
     title: 'Punktwolken verstehen',
     org: [{ name: 'e:fs TechHub GmbH', href: 'https://efs-techhub.com/' }],
     role: 'Werkstudent | Praktikum',
-    time: '04/2020 – 10/2021',
+    time: '04/2020 bis 10/2021',
     place: 'Gaimersheim',
-    accent: '#5eead4',
+    accent: 'var(--story-lidar)',
     intro: 'LiDAR-Punktwolken vom Rohdatensatz bis zum segmentierten Ergebnis, dazu die Optimierung digitaler Stadtmodelle.',
     phases: [
       {
@@ -149,10 +149,10 @@ export const CHAPTERS: Chapter[] = [
     kicker: 'Werkstudent → Entwickler Virtuelle Probefahrt',
     title: 'Vom Unfall zur virtuellen Probefahrt',
     org: [{ name: 'VAIVA GmbH', href: 'https://vaiva.io/' }],
-    role: 'Werkstudent (02/2022 – 06/2022) · Entwickler Virtuelle Probefahrt (seit 06/2022)',
-    time: '02/2022 – heute',
+    role: 'Werkstudent (02/2022 bis 06/2022) · Entwickler Virtuelle Probefahrt (seit 06/2022)',
+    time: '02/2022 bis heute',
     place: 'Gaimersheim',
-    accent: '#7cc4ff',
+    accent: 'var(--ice)',
     intro:
       'Ein Problem wird schrittweise analysiert, in eine virtuelle Testumgebung übertragen und am Hardware-in-the-Loop-Prüfstand automatisiert getestet. Die Szenen sind illustrativ, die Tätigkeiten belegt.',
     phases: [
@@ -209,7 +209,7 @@ export const CHAPTERS: Chapter[] = [
     org: [{ name: 'Kameni Immo GmbH', href: 'https://www.kameni-immo.com/' }],
     role: 'Automatisierung & Digitalisierung (Nebentätigkeit)',
     time: 'seit mehr als 4 Jahren',
-    accent: '#3dd9f5',
+    accent: 'var(--ice)',
     intro: 'Parallel zur Hauptbeschäftigung: Telefonie, Formulare und Daten werden über Workflow-Plattformen verbunden, Webseiten und Portale entstehen mit KI-Unterstützung.',
     phases: [
       {
@@ -248,7 +248,7 @@ export const CHAPTERS: Chapter[] = [
     org: [],
     role: 'Textklassifikation mit LLMs',
     time: '',
-    accent: '#3dd9f5',
+    accent: 'var(--ice)',
     intro: 'Wie aus einem Satz eine Klassenentscheidung wird. Die Szene ist eine Demo mit transparentem Stichwort-Lexikon, kein echtes Modell und keine Projektdaten.',
     phases: [
       { label: 'Ausgangspunkt', title: 'Texteingabe', text: 'Ein Satz kommt herein. Optional können Sie unten einen eigenen eingeben, er bleibt im Browser.', kind: 'sim' },

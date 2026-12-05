@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "project": {
+    "name": "ma35-website",
+    "productType": "Personal software engineering portfolio",
+    "stack": [
+      "vite",
+      "typescript",
+      "three.js",
+      "gsap",
+      "vanilla HTML/CSS"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "public/design-tokens.css"
+    ],
+    "components": [
+      "index.html",
+      "src/style.css"
+    ],
+    "assets": [
+      "public/brand",
+      "src/assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "background": "--bg",
+      "surface": "--surface",
+      "text": "--text",
+      "muted": "--muted",
+      "signal": "--blue",
+      "button": "--blue-action",
+      "focus": "--focus"
+    },
+    "typography": {
+      "display": "Space Grotesk Variable",
+      "body": "Inter Variable"
+    },
+    "spacing": {
+      "base": "4px",
+      "source": "public/design-tokens.css"
+    },
+    "radius": {
+      "control": "4px",
+      "surface": "8px"
+    },
+    "shadows": {},
+    "motion": {
+      "feedback": "140ms",
+      "menu": "220ms",
+      "hero": "600ms",
+      "reducedMotion": true
+    },
+    "density": "editorial"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [
+      "Native anchors for destinations",
+      "Native buttons for state changes",
+      "Disclosure navigation with aria-expanded",
+      "Flat sections and open competency index"
+    ],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [
+      "Keep all professional facts, original brand SVGs and existing anchor destinations",
+      "Keep contact data bindings and SceneApi methods",
+      "Static GitHub Pages deployment with relative base",
+      "Self-hosted fonts; no runtime external services",
+      "Static SVG and text work without JavaScript"
+    ],
+    "avoid": [
+      "Gradient text",
+      "UI glows and glass layers",
+      "Card-in-card",
+      "Decorative badges and pulsing dots",
+      "React dependencies for this vanilla site"
+    ]
+  },
+  "decisions": [
+    {
+      "date": "2026-12-05",
+      "direction": "Engineering editorial",
+      "reason": "Separate the personal introduction from an interactive sensor rig; make the CV readable as a document.",
+      "alternativesConsidered": [
+        "Immersive full-window test drive (original; text competes with the scene)",
+        "Project-first archive (less useful for the existing career-led material)"
+      ],
+      "tooling": "Astryx Button/IconButton/SideNav reviewed; 21st exploration/build instructions applied locally. 21st hosted component search required login; no hosted generation or borrowed React code used."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-05T11:59:31.594Z"
+}

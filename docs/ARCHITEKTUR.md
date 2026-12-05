@@ -70,3 +70,14 @@ Stand: 2026-11-19. Grundlage: offizielle GitHub-Dokumentation (am selben Tag abg
 | 3D und Animation | Szene rendert, Kamerafahrt folgt dem Scrollen |
 | Desktop und Smartphone (375 px) | Kein horizontales Scrollen, mobiles Menü funktioniert |
 | Backend / bezahlte Dienste | Keine. Externe Links nur zu LinkedIn, GitHub, Arbeitgebern und Hochschulen |
+
+## 6. UI-Revision (2026-12-05)
+
+Der ursprüngliche Bericht oben dokumentiert den Ausgangsstand. Seit der UI-Revision ist die Sensorzeichnung die Standardansicht; die bisherige Three.js-Szene ist als lazy geladene **3D-Probefahrt** auf derselben Seite verfügbar. Keine Route, kein Backend und kein externer Laufzeitdienst wurden hinzugefügt.
+
+- `public/design-tokens.css`: gemeinsame Grundlage für Hauptseite und Markenübersicht.
+- `src/visuals.ts`: lokale Hairline-Einbindung, Tastaturbrücke und Lifecycle. Der unveränderte Kernel liegt in `public/visuals/` (MIT); die eigene Figur in `src/visuals/sensors.js`.
+- `SceneApi` behält `setProgress`, `setPointer`, `onHud`, `dispose` und ergänzt `setPaused`. Canvas-Größe folgt seiner eigenen Fläche statt dem Fenster. Reduced Motion rendert einzelne Standbilder, auch nach Größenänderungen.
+- Der Build setzt mit `scripts/build-sensor-figure.mjs` das eigenständige Hairline-HTML zusammen, prüft TypeScript und führt anschließend Vite aus.
+- E-Mail-Aufbau, Kennzahlen, Abschnittsanker, GitHub-Pages-Base-Pfad und 404-Erkennung sind erhalten. `public/404.html` wurde bei dieser Revision wegen einer bereits vorhandenen lokalen Änderung nicht bearbeitet.
+- Prüfungen und visuelle Belege stehen in [UI-REDESIGN.md](UI-REDESIGN.md).

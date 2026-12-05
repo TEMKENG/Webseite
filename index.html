@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>MA35 · Thibaut Temkeng</title>
   <meta name="description" content="Thibaut Temkeng, Softwareentwickler (M.Sc. Informatik): virtuelle Erprobung, HiL-Testautomatisierung, Toolketten, Machine Learning und Computer Vision." />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#0c1119" />
   <meta property="og:title" content="MA35 · Thibaut Temkeng" />
   <meta property="og:description" content="Softwareentwickler für virtuelle Erprobung, HiL-Testautomatisierung und Machine Learning." />
   <meta property="og:type" content="website" />
@@ -14,16 +14,12 @@
 <body>
   <a class="skip" href="#profil">Zum Inhalt springen</a>
 
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-
   <header class="nav" id="top">
     <a class="nav__brand" href="#top" aria-label="MA35, nach oben">
       <img src="./brand/ma35-mark.svg" width="36" height="36" alt="" />
       <span>MA35</span>
     </a>
-    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
+    <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
       <span></span><span></span>
     </button>
     <nav id="nav-links" class="nav__links" aria-label="Hauptnavigation">
@@ -41,23 +37,50 @@
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__inner">
-        <img class="hero__logo" src="./brand/ma35-wordmark-dark-bg.svg" width="300" height="100" alt="MA35" />
-        <p class="eyebrow"><span class="dot"></span> Virtuelle Probefahrt · Sensoren · Machine Learning</p>
-        <h1 id="hero-title" class="hero__title">
-          <span class="line">Thibaut</span>
-          <span class="line line--accent">Temkeng</span>
-        </h1>
-        <p class="hero__lead">Softwareentwickler · Virtuelle Erprobung, HiL-Testautomatisierung &amp; Toolkettenentwicklung</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#erfahrung">Testfahrt starten</a>
-          <a class="btn btn--ghost" href="#kontakt">Kontakt aufnehmen</a>
+        <div class="hero__copy">
+          <h1 id="hero-title" class="hero__title">
+            <span class="line">Thibaut</span>
+            <span class="line">Temkeng</span>
+          </h1>
+          <p class="hero__description">
+            <span class="hero__role">Softwareentwickler, M.Sc. Informatik</span>
+            <span class="hero__lead">Virtuelle Erprobung, HiL-Testautomatisierung und Toolkettenentwicklung. Von der Sensorintegration bis zum Machine Learning.</span>
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#erfahrung">Berufserfahrung ansehen</a>
+            <a class="btn btn--ghost" href="#kontakt">Kontakt aufnehmen</a>
+          </div>
         </div>
+        <figure class="sensor" data-view="sensors" aria-labelledby="sensor-caption">
+          <div class="sensor__toolbar">
+            <div class="sensor__views" role="group" aria-label="Visualisierung wählen">
+              <button type="button" data-view="sensors" aria-pressed="true" aria-controls="sensor-viewport">Sensoransicht</button>
+              <button type="button" data-view="scene" aria-pressed="false" aria-controls="sensor-viewport">3D-Probefahrt</button>
+            </div>
+            <button type="button" class="sensor__pause" aria-pressed="false" hidden>Pause</button>
+          </div>
+          <div class="sensor__viewport" id="sensor-viewport">
+            <div class="sensor__stage" id="sensor-stage" tabindex="0" role="img" aria-label="Isometrisches Fahrzeug mit Radar-, LiDAR- und Ultraschallsensoren" aria-describedby="sensor-help">
+              <img src="./visuals/sensors-static.svg" width="400" height="320" alt="Isometrische Sensorzeichnung eines Fahrzeugs" />
+            </div>
+            <canvas id="scene" aria-hidden="true"></canvas>
+            <span class="sensor__read" id="sensor-read" aria-live="polite">Sensorintegration</span>
+            <span class="sensor__axis" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4v16L3 27m13-7 13 7" /></svg></span>
+          </div>
+          <figcaption class="sensor__caption" id="sensor-caption">
+            <p>Virtuelle Probefahrt: Radar, LiDAR, Ultraschall</p>
+            <p class="sensor__keys" id="sensor-help">Maus, Touch oder Pfeiltasten</p>
+          </figcaption>
+          <div class="hud" aria-hidden="true">
+            <div><b>Radar</b> <em data-hud="angle">000°</em></div>
+            <div><b>LiDAR</b> <em data-hud="points">0</em> pts</div>
+            <div><b>V</b> <em data-hud="speed">0</em> km/h</div>
+          </div>
+        </figure>
       </div>
-      <a class="hero__scroll" href="#profil" aria-label="Weiter zum Profil"><span></span></a>
-      <div class="hud" aria-hidden="true">
-        <div><b>RADAR</b> <em data-hud="angle">000°</em></div>
-        <div><b>LIDAR</b> <em data-hud="points">0</em> pts</div>
-        <div><b>V</b> <em data-hud="speed">0</em> km/h</div>
+      <div class="hero__foot">
+        <p>Ingolstadt / Gaimersheim, Bayern</p>
+        <a class="hero__scroll" href="#profil">Das Profil entdecken <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a>
       </div>
     </section>
 
@@ -93,7 +116,7 @@
       </div>
       <ol class="timeline">
         <li class="job reveal">
-          <div class="job__meta"><time>06/2022 – heute</time><span>Gaimersheim</span></div>
+          <div class="job__meta"><time>06/2022 bis heute</time><span>Gaimersheim</span></div>
           <div class="card">
             <h3>Entwickler Virtuelle Probefahrt</h3>
             <p class="job__company"><a href="https://vaiva.io/" target="_blank" rel="noopener">VAIVA GmbH</a></p>
@@ -115,7 +138,7 @@
           </div>
         </li>
         <li class="job reveal">
-          <div class="job__meta"><time>02/2022 – 06/2022</time><span>Gaimersheim</span></div>
+          <div class="job__meta"><time>02/2022 bis 06/2022</time><span>Gaimersheim</span></div>
           <div class="card">
             <h3>Werkstudent</h3>
             <p class="job__company"><a href="https://vaiva.io/" target="_blank" rel="noopener">VAIVA GmbH</a></p>
@@ -128,7 +151,7 @@
           </div>
         </li>
         <li class="job reveal">
-          <div class="job__meta"><time>04/2020 – 10/2021</time><span>Gaimersheim</span></div>
+          <div class="job__meta"><time>04/2020 bis 10/2021</time><span>Gaimersheim</span></div>
           <div class="card">
             <h3>Werkstudent | Praktikum</h3>
             <p class="job__company"><a href="https://efs-techhub.com/" target="_blank" rel="noopener">e:fs TechHub GmbH</a></p>
@@ -192,9 +215,9 @@
         <span class="section__no">04</span>
         <h2 id="projekte-title">Studium &amp; Projekte</h2>
       </div>
-      <div class="edu">
+      <div class="edu edu--projects">
         <article class="card reveal">
-          <p class="kicker">03/2020 – 09/2022 · <a href="https://www.tha.de/" target="_blank" rel="noopener">Technische Hochschule Augsburg</a></p>
+          <p class="kicker">03/2020 bis 09/2022 · <a href="https://www.tha.de/" target="_blank" rel="noopener">Technische Hochschule Augsburg</a></p>
           <h3>Master of Science Informatik</h3>
           <p class="muted">Vertiefung Data Science</p>
           <div class="work">
@@ -211,7 +234,7 @@
           </div>
         </article>
         <article class="card reveal">
-          <p class="kicker">10/2016 – 02/2020 · <a href="https://www.uni-augsburg.de/" target="_blank" rel="noopener">Universität Augsburg</a></p>
+          <p class="kicker">10/2016 bis 02/2020 · <a href="https://www.uni-augsburg.de/" target="_blank" rel="noopener">Universität Augsburg</a></p>
           <h3>Bachelor of Science Informatik</h3>
           <p class="muted">Nebenfach Mathematik</p>
           <div class="work">
@@ -270,7 +293,7 @@
         <h2 id="kontakt-title">Kontakt</h2>
       </div>
       <div class="contact reveal">
-        <p class="contact__lead">Neue Strecke in Sicht? Ich freue mich auf Ihre Nachricht.</p>
+        <p class="contact__lead">Lassen Sie uns über Ihre nächste Aufgabe sprechen.</p>
         <a class="contact__mail" data-u="Temkeng4bewerbung" data-d="yahoo.com" href="#kontakt">
           <span>Temkeng4bewerbung [at] yahoo.com</span>
         </a>
@@ -285,7 +308,7 @@
           </a>
         </div>
         <dl class="facts">
-          <div><dt>Sprachen</dt><dd>Französisch (Muttersprache) · Deutsch (verhandlungssicher) · Englisch (gute Kenntnisse)</dd></div>
+          <div><dt>Sprachen</dt><dd>Französisch (Muttersprache)<br />Deutsch (verhandlungssicher)<br />Englisch (gute Kenntnisse)</dd></div>
           <div><dt>In Weiterbildung</dt><dd>Databricks und PySpark (Selbststudium)</dd></div>
           <div><dt>Region</dt><dd>Ingolstadt / Gaimersheim, Bayern</dd></div>
         </dl>
@@ -296,7 +319,7 @@
   <footer class="footer">
     <img src="./brand/ma35-mark.svg" width="28" height="28" alt="" />
     <span>© <span data-year>2026</span> Thibaut Temkeng · MA35</span>
-    <a href="#top">Nach oben ↑</a>
+    <a href="#top">Nach oben</a>
   </footer>
 
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>

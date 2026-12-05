@@ -1,10 +1,11 @@
 # MA35 · Thibaut Temkeng
 
-Persönliche Portfolio-Webseite mit echter 3D-Szene ("Virtuelle Probefahrt": LiDAR-Punktwolke, Radar-Fächer, Ultraschallwellen). Sie ist komplett statisch und läuft kostenlos auf **GitHub Pages**.
+Persönliche Portfolio-Webseite mit interaktiver isometrischer Sensorzeichnung und umschaltbarer 3D-Szene ("Virtuelle Probefahrt": LiDAR-Punktwolke, Radar-Fächer, Ultraschallwellen). Sie ist komplett statisch und läuft kostenlos auf **GitHub Pages**.
 
 - Stack: Vite, TypeScript, Three.js (eigene GLSL-Shader), GSAP, selbst gehostete Schriften (OFL)
 - Kein Server, keine Datenbank, keine API-Schlüssel, keine kostenpflichtigen Dienste
 - Architektur- und Kostenbericht: [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md)
+- Einstieg für Coding-Agenten: [agent.md](agent.md) (Landkarte und Pflegepflicht; automatisch auffindbare Regeln in [AGENTS.md](AGENTS.md))
 - Logo-Dateien: `public/brand/` (Bildmarke, Wortmarke für dunklen und hellen Hintergrund, Übersicht unter `/brand/`)
 
 ## Lokal starten
@@ -50,15 +51,37 @@ Bewusst **nicht** veröffentlicht, weil Repository und Seite öffentlich sind: T
 ## Barrierefreiheit und Fallbacks
 
 - `prefers-reduced-motion`: Die Szene bleibt stehen, es gibt keine Einblend-Animationen.
-- Ohne WebGL2 erscheint ein statischer Farbverlauf. Alle Inhalte bleiben erhalten.
+- Ohne WebGL2 bleibt die interaktive SVG-Sensoransicht nutzbar; nur die 3D-Auswahl wird deaktiviert. Ohne JavaScript erscheint die statische SVG-Version.
 - Ohne JavaScript sind alle Texte sichtbar (`<noscript>`).
-- Die Animation pausiert, wenn der Tab im Hintergrund ist. Pixel-Ratio und Punktanzahl werden auf Smartphones reduziert.
+- Die 3D-Animation hat eine Pause-Taste und pausiert außerdem bei unsichtbarem Tab, außerhalb des Viewports und in der Sensoransicht. Pixel-Ratio und Punktanzahl werden auf Smartphones reduziert.
 
 ## Lizenzen der Abhängigkeiten
 
 | Paket | Lizenz |
 |---|---|
 | three | MIT |
+| Hairline-Kernel / Bench (vendored) | MIT |
 | gsap | GSAP Standard "no charge" License (kostenlos, auch kommerziell) |
 | vite, typescript | MIT, Apache-2.0 |
 | @fontsource-variable/inter, space-grotesk | SIL Open Font License 1.1 |
+
+## Designsystem und UI-Prüfung
+
+- Zentrale Tokens: `public/design-tokens.css` (Farben, selbst gehostete Schriftfamilien, 4px-Abstände, Fokus, Motion). Die Hauptseite und `/brand/` teilen diese Grundlage.
+- Sensorfigur bearbeiten: `src/visuals/sensors.js`. `npm run build` setzt daraus auch die eigenständig öffnende Datei `public/visuals/hairline-sensors.html` zusammen. Hairline-Kernel und Bench bleiben unveränderte MIT-Upstream-Dateien; Lizenz unter `public/visuals/HAIRLINE-LICENSE`.
+- Die Three.js-Szene wird erst bei Auswahl von **3D-Probefahrt** geladen. Die vorhandenen Kamera-, Pointer- und HUD-Schnittstellen bleiben erhalten.
+- Analyse, Designentscheidungen, Redline-Pässe und Vorher-/Nachher-Bilder: [docs/UI-REDESIGN.md](docs/UI-REDESIGN.md).
+
+Browser-Regressionen gegen einen laufenden Produktions-Preview:
+
+```bash
+npm run build
+npm run preview -- --port 4174
+# In einem zweiten Terminal (uv und Chromium erforderlich):
+uv run --with playwright python -m playwright install chromium
+uv run --with playwright python scripts/check-ui.py --url http://localhost:4174/
+# Optional: Screenshots außerhalb des Repositories ablegen
+uv run --with playwright python scripts/check-ui.py --url http://localhost:4174/ --screenshots /tmp/ma35-review
+```
+
+Für die GitHub-Pages-Simulation denselben Test mit `--url http://localhost:4321/ma35-website/` ausführen.

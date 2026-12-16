@@ -1,6 +1,6 @@
 # MA35 — Repository-Landkarte für Agenten
 
-Stand: 2026-12-05, Cinematic-Integration von `origin/develop` (`40aa64d`). Einstieg für neue Sitzungen; Pflegepflicht siehe `AGENTS.md`.
+Stand: 2026-12-16. Portfolio mit KI-Schwerpunkt und durchgehender 3D-Story.
 
 ## 1. Schnellstart und Aktualität
 
@@ -24,8 +24,8 @@ Diese Datei ersetzt die **routinemäßige erneute Gesamterkundung**. Zuerst dies
 - **MA35**, deutschsprachiges persönliches Portfolio von Thibaut Temkeng. Zweck: beruflichen Werdegang, Software-/Sensorikkenntnisse und Kontakt zeigen.
 - Statische **Vite-8-/TypeScript-7-App**, Node >=22.18, ES-Module, ES2022, TypeScript `strict`, natives HTML/CSS/DOM. Kein React, Next.js, Tailwind oder Component-Framework.
 - Laufzeitpakete: **Three.js**, **GSAP + ScrollTrigger**, selbst gehostete Fontsource-Familien **Inter Variable** und **Space Grotesk Variable**. Genaue Versionen: `package.json`/Lockfile.
-- Kein Backend, CMS, Auth, Kontaktformular, Datenspeicher, Analytics, App-API oder API-Key. Ein optionales NLP-Demoformular verarbeitet Text ausschließlich im Browser. E-Mail läuft über `mailto:`; externe Ziele öffnen überwiegend neue Tabs.
-- Hero: interaktive isometrische SVG-Sensorfigur; umschaltbare lazy Three.js-Probefahrt. Danach Cinematic-Story mit fünf Kapiteln/22 Phasen und eigener mitlaufender 3D-Bühne; kein Scroll-Hijacking.
+- Kein Backend, CMS, Auth, Kontaktformular, Datenspeicher, Analytics, App-API oder API-Key. E-Mail läuft über `mailto:`; externe Ziele öffnen überwiegend neue Tabs.
+- Hero: interaktive isometrische SVG-Sensorfigur; umschaltbare lazy Three.js-Probefahrt. Danach Cinematic-Story mit drei Kapiteln/neun Phasen und eigener mitlaufender 3D-Bühne; kein Scroll-Hijacking.
 - Deployment: statisches `dist/` auf GitHub Pages; relative Asset-Pfade, kein SPA-Router.
 
 ## 3. Wo liegt was?
@@ -39,14 +39,15 @@ Diese Datei ersetzt die **routinemäßige erneute Gesamterkundung**. Zuerst dies
 | `src/visuals.ts` | Brücke zur lokalen Hairline-Engine: Kernel laden, Figur mounten, Tastatur-/Fokussteuerung, Readout übersetzen, Lifecycle/BFCache beachten. |
 | `src/visuals/sensors.js` | **Eigene** Hairline-Figur und Geometrie: Fahrzeug, Radar-/LiDAR-/Ultraschallfelder, feste Hit-Flächen, Tween-/Readout-Verhalten. |
 | `src/visuals/sensors.d.ts` | Moduldeklaration für die JS-Figur beim TypeScript-Import. JS-Geometrie zusätzlich über Build/Browser prüfen. |
-| `src/story/chapters.ts` | Einzige Quelle für fünf Kapitel und 22 Phasen, Fakten/Illustrativ-Kennzeichnung, Links und Akzent-Tokenreferenzen. |
+| `src/story/chapters.ts` | Einzige Quelle für drei Kapitel und neun Phasen, Fakten/Illustrativ-Kennzeichnung, Links und Akzent-Tokenreferenzen. |
 | `scripts/gen-story.mjs` | Generiert `STORY_START/END` und `RAIL_START/END` in `index.html`; läuft bei jedem Build, validiert Marker und ist idempotent. Node >=22.18 für TS-Stripping. |
 | `src/story/controller.ts` | Lesezeile → Kapitel/Phase, Lazy-Welt-Import, Lade-Race-Token, HUD/Rail, Pause/Replay, Fehler-/Kontextverlust-Fallback und BFCache-gerechter Lifecycle. |
-| `src/worlds/stage.ts` | Ein Story-Renderer, Orbit/Picking/Labels, Dissolve-Übergänge, Stillbild-Invalidierung, Sichtbarkeit/Reduced Motion und GPU-Freigabe. |
-| `src/worlds/{vision,lidar,vaiva,automation,nlp}.ts` | Fünf unverändert fachlich-illustrative Welten; nur NLP ergänzt Invalidierung für pausierte Standbilder. |
+| `src/worlds/stage.ts` | Ein Story-Renderer, Orbit/Picking/Labels, gemeinsame Szene, Stillbild-Invalidierung, Sichtbarkeit/Reduced Motion und GPU-Freigabe. |
+| `src/worlds/journey.ts` | Ein Punktsystem für neun Motive. Der Szenenschlüssel jeder Phase bestimmt die Geometrie und die Bildunterschrift. Die früheren Einzelwelten werden nicht geladen. |
+| `src/data/projects.ts` | Vier kuratierte öffentliche GitHub-Projekte. Der Story-Generator schreibt den PROJECTS-Block statisch. |
 | `src/data/sensors.ts`, `src/worlds/sensor-geometry.ts`, `src/three/car.ts` | Schematische Ultraschallparameter mit Quellen-/Formatierungsgrenze, Sektorgeometrie und gemeinsames Fahrzeugmodell. |
 | `src/styles/{components,story}.css` | Tokenbasierte Welt-Controls, eigene sticky Text-/Bühnen-Spuren, Kapitel/Rail, Sprachen und Ehrenamt. Mobile Sticky-Position und HTML-Scrollpadding bei 96px halten. |
-| `scripts/check-story.py` | 144 reale Browserchecks: alle Phasen vor/zurück auf Desktop/Mobil, tatsächliche WebGL-Draw-Pause/Offscreen-Schlaf, Orbit, NLP, Deep Links, Reduced Motion/Resize und Kontextverlust. |
+| `scripts/check-story.py` | Browserchecks: alle Phasen vor/zurück auf Desktop/Mobil, tatsächliche WebGL-Draw-Pause/Offscreen-Schlaf, Orbit, Deep Links, Reduced Motion/Resize und Kontextverlust. |
 | `docs/CINEMATIC-REDESIGN.md`, `docs/cinematic-review/` | Aktueller Merge-/Designbericht und Belege; `docs/UI-REDESIGN.md` dokumentiert weiter die frühere reine Editorial-Variante. |
 | `src/scene.ts` | Three.js-Renderer, Shader, Landschaft/Fahrzeug/Sensoren, Kamera-Stationen, Pointer, HUD, Resize/Visibility/Pause. Für 3D-Änderungen hier lesen. |
 | `public/visuals/hairline-kernel.js` | Unveränderter vendorter MIT-Upstream-Kernel; globale `HL`-API. Nicht als normalen App-Code umschreiben. Lizenz: `HAIRLINE-LICENSE`. |
@@ -71,9 +72,9 @@ Diese Datei ersetzt die **routinemäßige erneute Gesamterkundung**. Zuerst dies
 
 ## 4. Seiten, Routing und Inhalt
 
-Cinematic-Hauptseite: Hero → `#profil` → `#story` → `#kompetenzen` → `#sprachen` → `#projekte` → `#ehrenamt` → `#kontakt` → Footer. Legacy-Anker `#erfahrung` und `#engagement` bleiben als Aliase erhalten. `#top` ist der Header-/Home-Anker.
+Hauptseite: Hero → `#profil` mit drei Schwerpunkten → `#story` → `#projekte` → `#weiterbildung` → `#sprachen` → `#kompetenzen` (acht Gruppen) → `#kontakt` → Footer. Ehrenamt steht in Kapitel C.
 
-- Profil: vier Kennzahlen. Story: Studium (6 Phasen), e:fs/LiDAR (4), VAIVA (4), Kameni/Nebenberuf (3), NLP-Demo (5). Acht Kompetenzgruppen, drei Sprachen, zwei Abschlüsse/zwei weitere Projekte, zwei Ehrenämter; Kontakt mit Mail, LinkedIn/GitHub, Weiterbildung/Region. Kameni ist ausdrücklich kein Ehrenamt.
+- Vier Kennzahlen und drei Kompetenzfelder. Arbeit bei Kameni Immo ist eine Nebentätigkeit. Selbststudium und Lernziele sind getrennt.
 - Keine Router-/Rewrite-Konfiguration. Weitere statische URLs: `/brand/`, `/visuals/hairline-sensors.html` (auch `?theme=dark`, `?play=1`) und die 404-Datei; alle auch unter dem Repo-Unterpfad.
 - `data-ma35-home` am Haupt-HTML wird von der 404-Startseitenerkennung gelesen: nicht entfernen.
 - Berufliche Fakten, Daten und Linkziele nicht für ein Redesign erfinden/verändern. Keine privaten Telefon-/Adress-/Geburtsdaten veröffentlichen. Das im README erwähnte `lebenslauf.yml` liegt **nicht** im Repository; Website-Inhalte stehen in `index.html`.
@@ -103,13 +104,12 @@ Cinematic-Hauptseite: Hero → `#profil` → `#story` → `#kompetenzen` → `#s
 
 ### Cinematic-Story
 
-- Kapitel-IDs `studium`, `efs`, `vaiva`, `kameni`, `nlp` entsprechen `CHAPTERS`, `LOADERS` und Welt-Phasen. Neue Kapitel/Phasen in diesen Quellen, Generator/Rail und Tests gemeinsam ergänzen. Generierte Kapitel-Hierarchie: Abschnitt h2 → Kapitel h3 → Phase h4.
+- Kapitel-IDs `studium`, `industrie`, `ki-automation` mit je drei Phasen. Der Controller berechnet den globalen Index 0–8 aus den Phasenlängen. Phasenkennung und Überschrift sind im Text und auf der Bühne identisch. Links stehen direkt bei der jeweiligen Phase. Bei Änderungen auch Journey-Geometrie, Generator/Rail und Tests anpassen.
 - Native Scrollposition bestimmt aktuelle Phase vorwärts wie rückwärts. Mobile Lesezeile liegt unter der gesamten sticky Visualgruppe, nicht hinter Canvas/Controls. Keine Wheel-/Touch-Scroll-Übernahme; horizontales Ziehen bleibt optional.
 - `Stage.show`, `setActive`, `setPaused`, `requestRender`, `setAccent`, `dispose` erhalten. `WorldCtx` hat dynamisches `reducedMotion`, `dur()` und `invalidate()`; pausierte/reduzierte Welten zeichnen nur auf Anforderung, Orbit manuell weiterhin bedienbar.
 - `World.setStep/replay/update/tap/hover/dispose` bleiben erhalten. Bühne besitzt GPU/Labels/Picking; Welt besitzt lokale Geometrie/Timeline/Controls. Schnelle Importwechsel mit Token prüfen, alte Welt freigeben, nicht mehrere Renderer für Kapitel anlegen.
-- Kein WebGL, fehlender Welt-Chunk oder Kontextverlust → kompakte statische Kapiteltexte, keine defekten Controls. Alle 22 Phasen stehen im HTML. `pagehide.persisted` darf BFCache-Wiederkehr nicht zerstören.
+- Kein WebGL, fehlender Welt-Chunk oder Kontextverlust → kompakte statische Kapiteltexte, keine defekten Controls. Alle neun Phasen stehen im HTML. `pagehide.persisted` darf BFCache-Wiederkehr nicht zerstören.
 - Ultraschallzahlen nur über `formatAngle`/`formatRange` bei `source.kind:'documented'` **mit** Referenz; aktuelle Parameter sind rein schematisch. Beispielbilder, Konfusionsmatrix, Hash-Vektoren und Lexikonklassifikation nicht als Projektergebnisse/ein echtes trainiertes LLM ausgeben.
-- NLP-Eingabe bleibt lokal, wird als Text/Canvas gezeichnet; kein externer Dienst/Modell-Download. Neue Eingabe muss auch im Standbild ein Repaint über `ctx.invalidate()` auslösen.
 
 ### 404 / Pfade
 
@@ -135,7 +135,7 @@ npm run preview -- --port 4174       # laufender Produktions-Preview
 npm run preview:subpath              # Node-Server, Port 4321, /Webseite/
 ```
 
-Browserprüfung in einem zweiten Terminal (`uv`/Python/Chromium erforderlich):
+Optional setzt `CHROMIUM_PATH` die lokale Chromium-Binärdatei für beide Browserchecks. Browserprüfung in einem zweiten Terminal (`uv`/Python/Chromium erforderlich):
 
 ```bash
 uv run --with playwright python -m playwright install chromium
@@ -147,8 +147,8 @@ uv run --with playwright python scripts/check-ui.py --url http://localhost:4174/
 ```
 
 - Kein `npm test`/ESLint-Skript vorhanden. Build ist der bestehende Typecheck. Browserchecks decken 11 Breiten (320–1920px), Inhalte/Anker, Kontakt, Menü/Fokus, Sensor-Tastatursteuerung, 3D/HUD/Pause, Brand-Assets, Reduced Motion sowie fehlendes JS/WebGL ab.
-- 404-Status, Home-Ermittlung und 5-Sekunden-Redirect bei Pfad-/Deploymentänderungen zusätzlich prüfen; nicht Bestandteil der 38 Browserchecks.
-- Aktuelle Cinematic-Nachweise: `docs/cinematic-review/checks.json`; 144 Storychecks plus 38 Basischecks je Root/Unterpfad. Rein historischer Editorial-Ausgangsnachweis: 38/38 Browserchecks jeweils unter Root und Unterpfad; axe/Hallmark/21st ohne Fehler/Warnungen gemäß `docs/ui-review/checks.json`. Das sind **historische** Ergebnisse, keine Bestätigung für spätere Änderungen.
+- 404-Status, Home-Ermittlung und 5-Sekunden-Redirect bei Pfad-/Deploymentänderungen zusätzlich prüfen; nicht Bestandteil der UI-Prüfungen.
+- Historische Cinematic-Nachweise: `docs/cinematic-review/checks.json`; 144 Storychecks plus 38 Basischecks je Root/Unterpfad. Rein historischer Editorial-Ausgangsnachweis: 38/38 Browserchecks jeweils unter Root und Unterpfad; axe/Hallmark/21st ohne Fehler/Warnungen gemäß `docs/ui-review/checks.json`. Das sind **historische** Ergebnisse, keine Bestätigung für spätere Änderungen.
 - Hairline-Validator und Design-CLIs sind externe, nicht im Projekt installierte Werkzeuge. Für normale Aufgaben keine erneute Skill-Installation/-Suche oder bild-/lockfileweite Analyse nötig. Neue UI visuell und bei Bedarf auf Kontrast prüfen.
 - WSL-Hinweis: `npm` kann Windows-Node benutzen, während `node` nur als `node.exe` verfügbar ist. Windows-Server aus WSL ggf. über Host-Gateway statt `localhost` erreichen. Linux-Playwright kann separate Browser-Systembibliotheken benötigen. Das ist kein Grund, App-Abhängigkeiten zu ändern.
 
@@ -166,4 +166,4 @@ Vor jeder Fertigmeldung / jedem Code-Commit:
 
 ## Letzte Pflege
 
-2026-12-05: Develop-first-Ablauf ausdrücklich festgelegt und in `AGENTS.md`/README verankert: neue Feature-/Fix-/Docs-Branches aus `origin/develop`, Integrations-PR nach `develop`, anschließender Release-PR nach `main`. Aktueller Cinematic-Code: Merge `8479a80` mit `develop`-Basis `40aa64d`; fünf Kapitel/22 Phasen, Design-/Render-/Fallback-Verträge und Prüfprotokoll in `docs/CINEMATIC-REDESIGN.md` bleiben unverändert. Nur Workflow-Dokumentation aktualisiert; vorbestehende lokale Änderung an `public/404.html` weiterhin erhalten und nicht mitcommitten.
+2026-12-16: Kompetenzübersicht vor Kontakt ergänzt. Alle neun Stationen teilen Kennung, Titel und Motiv mit der Bühne. Browserprüfungen decken Zuordnung, ASTERICS-Links und Kompetenzgruppen ab.

@@ -31,7 +31,8 @@ def capture(page, name, full=False):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
+    import os
+    browser = p.chromium.launch(headless=True, executable_path=os.getenv('CHROMIUM_PATH'))
     context = browser.new_context(viewport={'width': 1440, 'height': 1000}, color_scheme='dark')
     page = context.new_page()
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -42,14 +43,18 @@ with sync_playwright() as p:
     cinematic = page.locator('#story').count() > 0
     expected_sections = 8 if cinematic else 7
     check(f'All {expected_sections} portfolio sections exist', page.locator('main > section').count() == expected_sections)
-    check('All eight competency groups exist', page.locator('.skill').count() == 8)
-    check('Career content exists in its complete layout', (page.locator('.chapter').count() == 5 and page.locator('.phase').count() == 22) if cinematic else page.locator('.job').count() == 3)
+    check('Three competency groups exist', page.locator('.pillars .skill').count() == 3)
+    check('Eight competency groups before contact', page.locator('#kompetenzen .skill').count() == 8 and page.locator('#kompetenzen + #kontakt').count() == 1)
+    check('ASTERICS links next to project', page.locator('[data-scene="asterics"].phase a[href*="github.com/hsa-ees/asterics"]').count() == 1 and page.locator('.phase[data-scene="asterics"] a[href*="youtube.com/watch?v=KgFjAnue5lo"]').count() == 1)
+    check('Career content exists in its complete layout', (page.locator('.chapter').count() == 3 and page.locator('.phase').count() == 9) if cinematic else page.locator('.job').count() == 3)
     check('E-mail wiring preserved', page.locator('.contact__mail').get_attribute('href') == 'mailto:Temkeng4bewerbung@yahoo.com')
     check('Current year populated', page.locator('[data-year]').inner_text() == str(__import__('datetime').datetime.now().year))
     check('All anchor targets resolve', page.locator('a[href^="#"]').evaluate_all('(links) => links.every(a => document.getElementById(a.hash.slice(1)))'))
     check('External links retain safe target attributes', page.locator('a[target="_blank"]').evaluate_all('(links) => links.every(a => a.rel.includes("noopener"))'))
     check('All images load', page.locator('img').evaluate_all('(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)'))
     capture(page, 'desktop')
+    check('Four GitHub projects', page.locator('#projekte .repo a[href^="https://github.com/TEMKENG/"]').count() == 4)
+    check('Learning goals distinct', page.locator('#weiterbildung h3').count() == 2)
     # Pointer and keyboard must answer on fixed, resting hit areas.
     stage = page.locator('#sensor-stage')
     stage.focus()
@@ -130,7 +135,7 @@ with sync_playwright() as p:
     gp = no_gpu.new_page(); gp.goto(url)
     gp.wait_for_selector('#sensor-stage svg')
     expect(gp.get_by_role('button', name='3D nicht verfügbar')).to_be_disabled()
-    check('No-WebGL fallback keeps sensor figure and content', (gp.locator('.phase').count() == 22 and gp.locator('.story--static').count() == 1) if cinematic else gp.locator('.job').count() == 3)
+    check('No-WebGL fallback keeps sensor figure and content', (gp.locator('.phase').count() == 9 and gp.locator('.story--static').count() == 1) if cinematic else gp.locator('.job').count() == 3)
     # Core information and navigation remain usable with scripting disabled.
     no_js = browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
     np = no_js.new_page(); np.goto(url)

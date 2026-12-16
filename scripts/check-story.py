@@ -14,7 +14,7 @@ parser.add_argument('--screenshots', type=Path)
 args = parser.parse_args()
 url = args.url.rstrip('/') + '/'
 results, errors, failures = [], [], []
-CHAPTERS = [('studium', 6), ('efs', 4), ('vaiva', 4), ('kameni', 3), ('nlp', 5)]
+CHAPTERS = [('studium', 3), ('industrie', 3), ('ki-automation', 3)]
 
 # Count draws per canvas; unrelated Hairline/GSAP RAF activity must not mask a
 # frozen/paused WebGL renderer. Install before application scripts execute.
@@ -76,11 +76,18 @@ def phase(page, chapter, index):
       const stage=document.querySelector('.story__stage');
       return stage.dataset.chapter===c && stage.dataset.phase===String(i) && stage.getAttribute('aria-busy')==='false';
     }''', arg=[chapter, index], timeout=20000)
+    check(f'{chapter} {index + 1} text and scene agree', target.evaluate("""el => {
+      const stage = document.querySelector('.story__stage');
+      return stage.dataset.scene === el.dataset.scene &&
+        stage.querySelector('.story__hud-chapter').textContent ===
+          el.querySelector('.phase__count').textContent + ' · ' + el.querySelector('h4').textContent;
+    }"""))
     check(f'{page.viewport_size["width"]}px: {chapter} phase {index + 1}', target.evaluate('(el) => el.classList.contains("is-active")'))
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
+    import os
+    browser = p.chromium.launch(headless=True, executable_path=os.getenv('CHROMIUM_PATH'))
     for width in [1440, 390]:
         context = browser.new_context(viewport={'width': width, 'height': 1000 if width == 1440 else 844}, color_scheme='dark', has_touch=width == 390)
         page = context.new_page(); instrument(page)
@@ -94,9 +101,9 @@ with sync_playwright() as p:
             for index in reversed(range(count)):
                 phase(page, chapter, index)
         check(f'{width}px: story never overflows horizontally', page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
-        check(f'{width}px: generated chapter heading hierarchy', page.locator('.chapter__head > h3').count() == 5 and page.locator('.phase > h4').count() == 22)
+        check(f'{width}px: generated chapter heading hierarchy', page.locator('.chapter__head > h3').count() == 3 and page.locator('.phase > h4').count() == 9)
         # Pause includes chapter changes: no hidden renderer loop, static controls still work.
-        phase(page, 'vaiva', 2)
+        phase(page, 'industrie', 2)
         page.locator('.story__pause').click()
         expect(page.locator('.story__pause')).to_have_attribute('aria-pressed', 'true')
         page.wait_for_timeout(250); before = draw_count(page); page.wait_for_timeout(250)
@@ -105,21 +112,14 @@ with sync_playwright() as p:
         check(f'{width}px: keyboard orbit redraws a paused world', draw_count(page) > before)
         page.locator('.story__replay').click(); page.wait_for_timeout(100)
         check(f'{width}px: replay keeps the selected phase', page.locator('.story__stage').get_attribute('data-phase') == '2')
-        phase(page, 'nlp', 4)
-        # Scroll to the optional form without restarting the current world.
-        field = page.locator('#nlp-input'); field.fill('schlecht kaputt langsam')
-        page.locator('.nlp-form button[type=submit]').click()
-        expect(page.locator('.nlp-why')).to_contain_text('schlecht')
-        value = page.locator('.nlp-bar').nth(2).locator('span').last.inner_text()
-        check(f'{width}px: actual local classifier responds to input', int(''.join(filter(str.isdigit, value))) > 80)
-        field.fill('<img src=x onerror=alert(1)> schlecht')
-        page.locator('.nlp-form button[type=submit]').click()
-        check(f'{width}px: classifier keeps untrusted input as text', page.locator('.chapter__ui img').count() == 0)
-        phase(page, 'nlp', 4)
+        phase(page, 'ki-automation', 2)
         page.wait_for_timeout(200)
-        snapshot(page, f'nlp-{width}')
-        phase(page, 'vaiva', 2); page.wait_for_timeout(200)
-        snapshot(page, f'vaiva-{width}')
+        before = draw_count(page)
+        page.wait_for_timeout(200)
+        check('Chapter change preserves pause', draw_count(page) == before)
+        snapshot(page, f'workflow-{width}')
+        phase(page, 'industrie', 2); page.wait_for_timeout(200)
+        snapshot(page, f'industrie-{width}')
         page.locator('.story__pause').click()
         expect(page.locator('.story__pause')).to_have_attribute('aria-pressed', 'false')
         page.wait_for_timeout(150); before = draw_count(page); page.wait_for_timeout(150)
@@ -129,30 +129,27 @@ with sync_playwright() as p:
         before = draw_count(page); page.wait_for_timeout(200)
         check(f'{width}px: offscreen story stops WebGL draws', draw_count(page) == before)
         # Loading/scroll races must leave only the final chapter's world and UI.
-        for chapter, _ in [('nlp', 5), ('studium', 6), ('kameni', 3), ('efs', 4)]:
+        for chapter, _ in reversed(CHAPTERS):
             page.locator(f'#kapitel-{chapter}').evaluate('(el)=>el.scrollIntoView({behavior:"instant"})'); page.wait_for_timeout(25)
-        phase(page, 'vaiva', 2)
-        check(f'{width}px: rapid jumps leave no stale NLP controls', page.locator('#nlp-input').count() == 0)
+        phase(page, 'industrie', 2)
+        check('Single journey canvas', page.locator('.story__canvas').count() == 1)
         # Context loss degrades to all readable facts, not a half-interactive canvas.
         page.evaluate('document.querySelector(".story__canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext()')
         expect(page.locator('.story')).to_have_class(__import__('re').compile('story--static'))
-        check(f'{width}px: context loss retains all 22 phases', page.locator('.phase').count() == 22)
-        check(f'{width}px: context loss removes inactive world controls', page.locator('#nlp-input').count() == 0)
+        check(f'{width}px: context loss retains all 9 phases', page.locator('.phase').count() == 9)
+        expect(page.locator('.story__pause')).to_be_hidden()
         context.close()
     # Reduced motion renders on demand, including resize and interaction.
     context = browser.new_context(viewport={'width':1280,'height':800}, reduced_motion='reduce')
-    page = context.new_page(); instrument(page); page.goto(url+'#kapitel-vaiva')
-    phase(page, 'vaiva', 2); page.wait_for_timeout(200)
+    page = context.new_page(); instrument(page); page.goto(url+'#kapitel-industrie')
+    phase(page, 'industrie', 2); page.wait_for_timeout(200)
     before = draw_count(page); page.wait_for_timeout(200)
     check('Reduced motion has no continuous WebGL loop', draw_count(page) == before)
     expect(page.locator('.story__pause')).to_be_hidden()
     page.set_viewport_size({'width':768,'height':800}); page.wait_for_timeout(200)
     check('Reduced-motion resize paints a new frame', draw_count(page) > before)
-    phase(page, 'nlp', 4)
-    page.locator('#nlp-input').fill('gut schnell zuverlaessig')
-    page.locator('.nlp-form button[type=submit]').click()
-    expect(page.locator('.nlp-why')).to_contain_text('gut')
-    check('Reduced-motion NLP controls still update', page.locator('.nlp-bar').count() == 3)
+    phase(page, 'ki-automation', 2)
+    check('Reduced motion shows workflow', page.locator('.story__stage').get_attribute('data-chapter') == 'ki-automation')
     context.close()
     # Cold deep links must select each chapter without requiring a first scroll.
     for chapter, _ in CHAPTERS:

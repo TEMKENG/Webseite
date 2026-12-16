@@ -1,14 +1,9 @@
-import type { Stage, World, WorldFactory } from '../worlds/stage';
-import { CHAPTERS, type Chapter } from './chapters';
+import type { Stage, World } from '../worlds/stage';
+import { CHAPTERS, captions } from './chapters';
 
 /** The reading line chooses a chapter/phase. Native document scrolling is never intercepted. */
-const LOADERS: Record<Chapter['world'], () => Promise<WorldFactory>> = {
-  vision: () => import('../worlds/vision').then((m) => m.createVision),
-  lidar: () => import('../worlds/lidar').then((m) => m.createLidar),
-  vaiva: () => import('../worlds/vaiva').then((m) => m.createVaiva),
-  automation: () => import('../worlds/automation').then((m) => m.createAutomation),
-  nlp: () => import('../worlds/nlp').then((m) => m.createNlp),
-};
+const globalStep = (chapter: number, phase: number) =>
+  CHAPTERS.slice(0, chapter).reduce((sum, item) => sum + item.phases.length, phase);
 
 export function initStory(opts: { mobile: boolean; reducedMotion: boolean; hasWebGL: boolean; onStageVisible(v: boolean): void }) {
   const root = document.querySelector<HTMLElement>('.story');
@@ -70,15 +65,17 @@ export function initStory(opts: { mobile: boolean; reducedMotion: boolean; hasWe
     const chapter = chapters[curChapter];
     if (!chapter) return;
     const phase = chapter.meta.phases[curPhase] ?? chapter.meta.phases[0];
-    hudChapter.textContent = `${chapter.meta.no} · ${chapter.meta.org[0]?.name ?? chapter.meta.title}`;
-    hudPhase.textContent = `${phase.label} · ${phase.title}`;
+    const marker = chapter.meta.no + (curPhase + 1);
+    stageEl.dataset.scene = phase.scene;
+    hudChapter.textContent = marker + ' · ' + phase.title;
+    hudPhase.textContent = captions[phase.scene];
     bars.replaceChildren(...chapter.meta.phases.map((_, index) => {
       const bar = document.createElement('i');
       if (index < curPhase) bar.className = 'is-done';
       if (index === curPhase) bar.className = 'is-on';
       return bar;
     }));
-    canvas.setAttribute('aria-label', `3D-Szene: ${chapter.meta.title}, Phase ${curPhase + 1}: ${phase.title} (illustrative Visualisierung)`);
+    canvas.setAttribute('aria-label', marker + ' · ' + phase.title + '. ' + captions[phase.scene]);
   };
   const mountChapter = async (index: number) => {
     const request = ++token;
@@ -87,11 +84,12 @@ export function initStory(opts: { mobile: boolean; reducedMotion: boolean; hasWe
     stageEl.classList.add('is-loading');
     stageEl.setAttribute('aria-busy', 'true');
     try {
-      const [st, factory] = await Promise.all([ensureStage(), LOADERS[chapter.meta.world]()]);
+      const [st, factory] = await Promise.all([ensureStage(), import('../worlds/journey').then(m => m.createJourneyWorld)]);
       if (disposed || failed || request !== token || !st) return;
       const accent = getComputedStyle(chapter.el).getPropertyValue('--accent').trim();
-      world = st.show(factory, { accent, ui: chapter.ui, animated: world !== null && !paused });
-      world.setStep(Math.max(0, curPhase));
+      st.setAccent(accent);
+      world ??= st.show(factory, { accent, ui: chapter.ui, animated: false });
+      world.setStep(globalStep(index, curPhase));
       st.requestRender();
       stageEl.dataset.chapter = chapter.meta.id;
       stageEl.dataset.phase = String(curPhase);
@@ -117,10 +115,12 @@ export function initStory(opts: { mobile: boolean; reducedMotion: boolean; hasWe
     if (disposed || failed) return;
     const line = readLine();
     let nextChapter = 0, nextPhase = 0;
+    // Switch as soon as the next heading reaches the reading area.
+    const threshold = Math.min(line + 72, window.innerHeight * .86);
     chapters.forEach((chapter, index) => {
-      if (chapter.el.getBoundingClientRect().top <= line) {
+      if (chapter.el.getBoundingClientRect().top <= threshold) {
         nextChapter = index; nextPhase = 0;
-        chapter.phases.forEach((phase, phaseIndex) => { if (phase.getBoundingClientRect().top <= line) nextPhase = phaseIndex; });
+        chapter.phases.forEach((phase, phaseIndex) => { if (phase.getBoundingClientRect().top <= threshold) nextPhase = phaseIndex; });
       }
     });
     chapters.forEach((chapter, index) => {
@@ -138,7 +138,7 @@ export function initStory(opts: { mobile: boolean; reducedMotion: boolean; hasWe
       renderHud(); void mountChapter(nextChapter);
     } else if (nextPhase !== curPhase) {
       curPhase = nextPhase; renderHud();
-      world?.setStep(nextPhase); stage?.requestRender();
+      world?.setStep(globalStep(nextChapter, nextPhase)); stage?.requestRender();
       stageEl.dataset.phase = String(nextPhase);
     }
   };

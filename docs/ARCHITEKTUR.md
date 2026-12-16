@@ -71,7 +71,53 @@ Stand: 2026-11-19. Grundlage: offizielle GitHub-Dokumentation (am selben Tag abg
 | Desktop und Smartphone (375 px) | Kein horizontales Scrollen, mobiles Menü funktioniert |
 | Backend / bezahlte Dienste | Keine. Externe Links nur zu LinkedIn, GitHub, Arbeitgebern und Hochschulen |
 
-## 6. UI-Revision (2026-12-05)
+## 6. Erweiterung „Kompetenz-Welten“ (Branch `feature/portfolio-3d-expansion`, 2026-11-19)
+
+| Baustein | Datei | Zweck |
+|---|---|---|
+| Gemeinsame 3D-Bühne | `src/worlds/stage.ts` | Ein Renderer und ein Canvas für alle Welten, eigener Orbit (horizontal ziehen, vertikal scrollt die Seite: `touch-action: pan-y`), Picking, HTML-Labels, Pausieren außerhalb des Sichtbereichs |
+| Steuerung | `src/worlds/controller.ts` | Tabs mit Tastaturbedienung (Pfeile, Home/End), Schritte mit `aria-current="step"`, Deep-Links `#welt-*` per `replaceState`, Lazy-Loading per IntersectionObserver, Autoplay bis zur ersten Interaktion |
+| Texte und Belege | `src/worlds/meta.ts` | Einzige Quelle für Welt-Texte, Kennzeichnung „Belegt“ vs. „Illustrativ“; `scripts/gen-static-worlds.mjs` erzeugt daraus die Textfassung ohne JS/WebGL in `index.html` |
+| A Automotive | `src/worlds/automotive.ts`, `src/data/sensors.ts`, `src/three/car.ts` | 12 Ultraschallsektoren als räumliche Volumen, Bodenprojektionen (Überlappungen leuchten additiv heller), Winkelbögen, Sensorauswahl per Klick und Liste |
+| B Computer Vision | `src/worlds/vision.ts` | Pixelraster (InstancedMesh), echte Sobel-/Laplace-/Glättungsfilter und Max-Pooling im Browser, Dense-Schicht, Softmax, Konfusionsmatrix, Pruning und Quantisierung |
+| C NLP | `src/worlds/nlp.ts` | Eingabe bleibt lokal, Tokenisierung, Hash-Vektoren, Aufmerksamkeitsbögen, Stichwort-Lexikon als transparenter Demo-Klassifikator |
+| D ML-Lifecycle | `src/worlds/lifecycle.ts` | Geschlossene Bahn mit vier Stationen, Partikelstrom, Klick fokussiert eine Station |
+
+**Ehrlichkeitsregeln**
+- Ultraschall: Es gibt keine dokumentierten Öffnungswinkel oder Reichweiten. Alle Werte in `sensors.ts` sind `schematic`. Zahlen erscheinen nur über `formatAngle()`/`formatRange()` und nur bei `documented` mit Quelle. Sonst steht dort `α_h`, `α_v`, „nicht dokumentiert“.
+- ML-Szenen: Bilder, Klassen, Wahrscheinlichkeiten und Konfusionsmatrix sind als „illustrativ“ gekennzeichnet. Die Stationstexte nennen nur Erfahrungen aus dem Lebenslauf.
+
+**Performance und Kompatibilität**
+- Höchstens zwei WebGL-Kontexte (Hintergrund und Bühne). Der Hintergrund pausiert, solange die Bühne sichtbar ist, und wird auf Smartphones ausgeblendet.
+- Weltwechsel gibt Geometrien, Materialien und Texturen frei. Pixel-Ratio der Bühne auf Smartphones ≤ 1,25.
+- Jede Welt ist ein eigener Chunk (5–12 KB), `three` liegt in einem gemeinsamen Chunk. Es gibt keine neuen Abhängigkeiten, kein Backend und keine externen Dienste. Die Seite bleibt mit GitHub Pages Free kompatibel.
+
+
+## 7. Cinematic One-Page (Branch `feature/cinematic-one-page-experience`, 2026-11-23)
+
+Die Kompetenz-Welten mit Tabs und Schritt-Buttons sind durch eine scrollgesteuerte Story ersetzt. Es gibt kein Scroll-Hijacking: Die Seite scrollt normal, die Bühne reagiert nur.
+
+| Baustein | Datei | Zweck |
+|---|---|---|
+| Inhalte | `src/story/chapters.ts` → `scripts/gen-story.mjs` | Einzige Quelle für Kapitel, Phasen, Technologien und Kennzeichnung „Belegt/Illustrativ“. Daraus wird statisches HTML in `index.html` erzeugt |
+| Steuerung | `src/story/controller.ts` | Lesezeile (50 % Desktop, unter der Bühne auf Smartphones) → Kapitel/Phase. Lazy-Loading der Welt-Chunks, HUD, Fortschrittsleiste, Pausieren außerhalb des Sichtbereichs |
+| Bühne | `src/worlds/stage.ts` | Ein Renderer. Kapitelwechsel als Noise-Dissolve über zwei Render-Targets mit Scan-Kante, alte Kamera fährt hinein, neue zoomt heran. Dauerhafte Partikel-Atmosphäre in Kapitelfarbe. Bildversatz (`setViewOffset`) stellt die Szene rechts neben den Text |
+| Welten | `vision.ts`, `lidar.ts`, `vaiva.ts`, `automation.ts`, `nlp.ts` | Je Station eine eigene Inszenierung mit 3 bis 6 Phasen (Ausgangspunkt → Prozess/Werkzeuge → Lösung) |
+| Sensorik | `src/worlds/sensor-geometry.ts`, `src/data/sensors.ts` | Ultraschallsektoren (schematisch, Zahlen nur bei dokumentierter Quelle) |
+
+**Neue Abhängigkeit:** keine. `MeshSurfaceSampler` stammt aus `three/addons` (MIT, Teil des three-Pakets).
+
+**Validierung** (Headless-Chrome mit SwiftShader, 1440×900 und 390×844):
+
+| Prüfung | Ergebnis |
+|---|---|
+| Build | `tsc` und `vite build` fehlerfrei |
+| Pfade `/Webseite/` und `/` | Alle 30 Dateien Status 200, 404-Seite greift |
+| Alle 22 Phasen in 5 Kapiteln, inkl. Kapitelübergängen | Keine Konsolen- oder Seitenfehler |
+| Smartphone | Kein horizontaler Überlauf (390 px), Bühne oben, Text darunter |
+| `prefers-reduced-motion` | Endzustand jeder Phase sofort, keine Übergänge |
+
+## 8. Übernommene UI-Revision (2026-12-05)
 
 Der ursprüngliche Bericht oben dokumentiert den Ausgangsstand. Seit der UI-Revision ist die Sensorzeichnung die Standardansicht; die bisherige Three.js-Szene ist als lazy geladene **3D-Probefahrt** auf derselben Seite verfügbar. Keine Route, kein Backend und kein externer Laufzeitdienst wurden hinzugefügt.
 
@@ -81,3 +127,14 @@ Der ursprüngliche Bericht oben dokumentiert den Ausgangsstand. Seit der UI-Revi
 - Der Build setzt mit `scripts/build-sensor-figure.mjs` das eigenständige Hairline-HTML zusammen, prüft TypeScript und führt anschließend Vite aus.
 - E-Mail-Aufbau, Kennzahlen, Abschnittsanker, GitHub-Pages-Base-Pfad und 404-Erkennung sind erhalten. `public/404.html` wurde bei dieser Revision wegen einer bereits vorhandenen lokalen Änderung nicht bearbeitet.
 - Prüfungen und visuelle Belege stehen in [UI-REDESIGN.md](UI-REDESIGN.md).
+
+## 9. Aktuelle Cinematic-/Editorial-Integration (2026-12-05)
+
+`origin/develop` (`40aa64d`) ist in `feature/cinematic-one-page-experience` integriert. Die Abschnitte 6–8 beschreiben historische Zwischenstände; die aktuelle Dateilandkarte steht in `../agent.md`.
+
+- Hero und Story verwenden denselben zentralen Token-Satz. Hero: Hairline-Sensorfigur plus optionale alte Probefahrt. Story: eigene sticky Visualgruppe neben der Textspur, auf Mobil über dem Text. Keine abgedunkelte Vollbildbühne hinter Inhalt.
+- `src/story/chapters.ts` bleibt alleinige Quelle für die fünf Kapitel/22 Phasen; `scripts/gen-story.mjs` läuft vor Hairline-Assemblierung/Typecheck/Vite und validiert die Marker. Node >=22.18 ist in Paket/Lockfile dokumentiert.
+- `Stage` ergänzt `setPaused`/`requestRender`; `WorldCtx.reducedMotion` ist dynamisch und `invalidate` zeichnet statische Controls neu. Pausierte/Reduced-Motion-Welten haben keine Dauer-Render-Schleife. Neue Phasen, Größenänderungen und NLP-Eingaben liefern trotzdem ein korrektes Standbild.
+- Controller: natives Vorwärts-/Rückwärtsscrollen, Lazy-Imports mit Race-Token, native Kapitelanker, `aria-current`, Pause/Replay, Tastatur-Orbit und statischer Fehler-/Kontextverlust-Fallback. Mobiler Sticky-Abstand entspricht dem 96px-Anker-Offset; dadurch verschiebt Fokus auf Bühne/Controls nicht die ausgewählte Phase.
+- Alle Fakten/Phasen bleiben erhalten. Schmalere Schrift-/Control-/Metadatenlayouts ersetzen Karten, Glows und Badges. Nebentätigkeit Kameni bleibt getrennt vom Ehrenamt; Sprachen haben einen eigenen Abschnitt. `#erfahrung`/`#engagement` bleiben Legacy-Aliase.
+- Neue Regression: `scripts/check-story.py` (144 Checks), Basisregression erkennt beide Seitenvarianten. Aktuelle Ergebnisse und Bilder: `CINEMATIC-REDESIGN.md` / `cinematic-review/`; ältere Belege werden nicht überschrieben.

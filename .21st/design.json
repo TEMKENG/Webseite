@@ -17,7 +17,9 @@
     ],
     "components": [
       "index.html",
-      "src/style.css"
+      "src/style.css",
+      "src/styles/story.css",
+      "src/styles/components.css"
     ],
     "assets": [
       "public/brand",
@@ -93,6 +95,17 @@
         "Project-first archive (less useful for the existing career-led material)"
       ],
       "tooling": "Astryx Button/IconButton/SideNav reviewed; 21st exploration/build instructions applied locally. 21st hosted component search required login; no hosted generation or borrowed React code used."
+    },
+    {
+      "date": "2026-12-05",
+      "direction": "Cinematic engineering editorial",
+      "reason": "Preserve five chapters and 22 scroll-driven phases, but separate text from the sticky 3D stage; retain original facts and local interaction.",
+      "contracts": [
+        "Node >=22.18; regenerate story HTML during build",
+        "No continuous rendering in paused/reduced-motion scenes",
+        "Native scroll and keyboard/voice-accessible chapter links",
+        "Mobile sticky top matches document anchor padding"
+      ]
     }
   ],
   "evidence": [

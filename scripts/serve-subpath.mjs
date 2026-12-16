@@ -1,10 +1,10 @@
-// Simuliert GitHub Pages lokal: dist/ unter /ma35-website/, unbekannte Pfade -> 404.html (Status 404).
+// Simuliert GitHub Pages lokal: dist/ unter /Webseite/, unbekannte Pfade -> 404.html (Status 404).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 
 const PORT = Number(process.env.PORT || 4321);
-const BASE = process.env.BASE || '/ma35-website/';
+const BASE = process.env.BASE || '/Webseite/';
 const DIST = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png' };
 

@@ -14,6 +14,11 @@
   --blue-action: #2a60eb;
   --blue-hover: #2458d8;
   --ice: #93b4ff;
+  --story-vision: #93b4ff;
+  --story-lidar: #84c9ba;
+  --status-positive: #a4d5bc;
+  --status-negative: #f0a8ac;
+  --control-border: #617189;
   --focus: #a7c3ff;
   --on-accent: #ffffff;
   --font-display: 'Space Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
